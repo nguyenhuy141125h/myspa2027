@@ -1,0 +1,11 @@
+/* Reset co ban - giu nguyen quy tac cua giao dien goc. */
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+a, button { color: inherit; cursor: pointer; text-decoration: none; font: inherit; letter-spacing: inherit; }
+
+button { padding: 0; background: none; border: 0; }
+
+h1, h2, h3, p { margin: 0; }
+
