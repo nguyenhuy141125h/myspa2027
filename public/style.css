@@ -1110,37 +1110,6 @@ dialog .actions .moreContact:hover {
         }
     }
 }
-.showreel {
-    width: 50%;
-    flex: none;
-    margin-left: -2%;
-    container-type: inline-size;
-    padding-top: 0;
-    position: relative;
-}
-#sceneStage {
-    position: relative;
-    aspect-ratio: 1.54;
-    touch-action: pan-y pinch-zoom;
-    user-select: none;
-}
-#sceneStage {
-    cursor: pointer;
-    border-radius: 20px;
-    outline-offset: 5px;
-}
-@media (max-width: 760px) {
-    .showreel {
-        width: min(93%, 510px);
-        margin: 0 auto;
-        padding: 28px 0 24px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .showreel * {
-        transition: none !important;
-    }
-}
 .modelMenu {
     display: inline-flex;
     align-items: center;
@@ -1363,18 +1332,9 @@ h2,
 h3 {
     color: #202139;
 }
-#sceneStage {
-    aspect-ratio: 1.46;
-}
 #san-pham {
     border-top: 1px solid var(--line);
     padding-block: 68px 85px;
-}
-@media (min-width: 761px) {
-    .showreel {
-        width: 51%;
-        margin-left: -3%;
-    }
 }
 @media (max-width: 760px) {
     .bar {
@@ -1382,9 +1342,6 @@ h3 {
     }
     .brand img {
         width: 113px;
-    }
-    .showreel {
-        padding-block: 30px 22px;
     }
     #san-pham {
         padding-block: 40px;
@@ -1583,59 +1540,6 @@ header .brand img {
 .heroActions a .ico {
     width: 23px;
     height: 23px;
-}
-.opening .showreel {
-    position: absolute;
-    inset: 0 0 0 auto;
-    margin: 0;
-    padding: 0;
-    width: 62%;
-    height: 100%;
-    z-index: 1;
-}
-.opening #sceneStage {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-    border-radius: 0;
-    outline-offset: -5px;
-}
-.frame {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    visibility: hidden;
-    transition: visibility 0s 0.8s;
-}
-.frame.current {
-    visibility: visible;
-    transition-delay: 0s;
-    z-index: 1;
-}
-.splash {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: 50% 36%;
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        #0001 8%,
-        #0009 23%,
-        #000 42%
-    );
-    opacity: 0;
-    transition: opacity 0.75s ease;
-}
-.frame.current .splash {
-    opacity: 1;
-}
-.f1 .splash {
-    object-position: 50% 24%;
-}
-.f2 .splash {
-    object-position: 50% 20%;
 }
 #san-pham {
     padding-block: 74px 86px;
@@ -1837,16 +1741,6 @@ dialog {
         margin: 15px auto 20px;
         line-height: 1.5;
     }
-    .opening .showreel {
-        position: relative;
-        width: 100%;
-        height: clamp(236px, 71vw, 400px);
-        margin-top: 10px;
-    }
-    .splash {
-        mask-image: linear-gradient(transparent 0%, #000 16%);
-        object-position: center 24%;
-    }
     .heroActions {
         gap: 20px;
     }
@@ -1907,22 +1801,8 @@ dialog {
         font-size: 0.96rem;
     }
 }
-@media (prefers-reduced-motion: reduce) {
-    .frame,
-    .splash {
-        transition: none;
-    }
-}
 .coverCopy p {
     text-wrap: pretty;
-}
-@media (min-width: 1690px) {
-    .opening .showreel {
-        width: calc(50% + 163px);
-    }
-    .splash {
-        object-position: 50% 23%;
-    }
 }
 /* 03. Cac khu vuc tinh nang */
 #bao-cao {
@@ -2052,10 +1932,6 @@ dialog {
     .opening .coverCopy {
         min-height: 0;
         padding: 31px 0 0;
-    }
-    .opening .showreel {
-        height: clamp(250px, 78vw, 430px);
-        margin-top: 8px;
     }
     .benefitInner {
         grid-template-columns: 1fr;
@@ -2966,7 +2842,7 @@ dialog {
     position: relative;
     isolation: isolate;
     min-height: 420px;
-    padding: 0 0 24px 0;
+    padding: 0;
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
@@ -3334,53 +3210,12 @@ dialog {
     }
 }
 
-/* 08. Hinh minh hoa san pham */
-.laptopAsset {
-    position: absolute;
-    left: 4.5%;
-    bottom: 9%;
-    width: 56%;
-    max-width: 535px;
-    height: auto;
-    aspect-ratio: 640 / 386;
-    object-fit: contain;
-    opacity: 0;
-    transform: translateY(7px);
-    transition:
-        opacity 0.3s,
-        transform 0.45s;
-    filter: drop-shadow(0 6px 6px #25203220);
-    pointer-events: none;
-}
-.current .laptopAsset {
-    opacity: 1;
-    transform: none;
-    transition-delay: 0.21s;
-}
-.customerProfileAsset {
-    position: relative;
-    display: block;
-    width: min(78%, 354px);
-    height: auto;
-    aspect-ratio: 440 / 238;
-    object-fit: contain;
-    margin-right: 20px;
-    border-radius: 15px;
-    box-shadow: 0 8px 24px #26233324;
-}
+/* 08. Khung noi dung san pham */
 .beautyAppVisual {
     min-height: 0;
 }
 .beautyAppVisual:before {
     display: none;
-}
-.appPreviewAsset {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 600 / 515;
-    object-fit: contain;
-    border-radius: 12px;
 }
 .aiDetailCard {
     min-width: 0;
@@ -3394,34 +3229,7 @@ dialog {
     padding: 22px 4.7% 19px;
     margin: 0;
 }
-.aiDetailImage {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 620 / 460;
-    object-fit: contain;
-    display: block;
-    border-top: 1px solid #e9ebf0;
-}
-@media (min-width: 1690px) {
-    .opening .laptopAsset {
-        left: 8%;
-    }
-}
-@media (max-width: 990px) {
-    .opening .laptopAsset {
-        bottom: 13%;
-    }
-}
 @media (max-width: 760px) {
-    .opening .laptopAsset {
-        bottom: 11%;
-        left: 1%;
-        width: 60%;
-    }
-    .customerProfileAsset {
-        width: min(85%, 315px);
-        margin-right: 12px;
-    }
     .beautyAppVisual {
         min-height: 0;
     }
@@ -3432,15 +3240,6 @@ dialog {
         padding: 17px 4.5% 15px;
         margin: 0;
     }
-}
-@media (prefers-reduced-motion: reduce) {
-    .laptopAsset,
-    .current .laptopAsset {
-        transition: none;
-    }
-}
-#bao-cao + #mo-hinh {
-    margin-top: clamp(42px, 5.5vw, 82px);
 }
 /* 09. Thong tin va footer */
 .myspaFooter {
@@ -3921,17 +3720,6 @@ dialog {
     }
 }
 
-.productImage {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px #1e24520e;
-}
-
 /* Hành trình vận hành và câu hỏi thường gặp */
 .faqSection {
     padding: clamp(42px, 4vw, 58px) 0 clamp(52px, 5vw, 72px);
@@ -4362,5 +4150,595 @@ header #nav .solutionLink .ico {
     }
     header #nav .solutionColumn {
         padding: 4px 8px;
+    }
+}
+
+/* Dinh huong Myspa 2027 */
+.heroEyebrow,
+.strategyLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--brand);
+    font-size: 0.84rem;
+    font-weight: 750;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+}
+.heroEyebrow::before,
+.strategyLabel::before {
+    content: "";
+    width: 19px;
+    height: 3px;
+    border-radius: 3px;
+    background: #abd373;
+}
+.heroEyebrow {
+    margin-bottom: 18px;
+}
+.opening .coverCopy {
+    min-height: clamp(560px, 44vw, 690px);
+}
+.opening .coverCopy h1 {
+    max-width: 690px;
+    font-size: clamp(2.85rem, 3.7vw, 3.6rem);
+    line-height: 1.13;
+}
+.opening .coverCopy p {
+    max-width: min(45%, 515px);
+    margin-top: 19px;
+}
+.heroVisual {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 57%;
+    height: 100%;
+    isolation: isolate;
+    background: radial-gradient(circle at 78% 26%, #dcebbb 0, transparent 28%), radial-gradient(circle at 32% 66%, #e5dff4 0, transparent 44%), linear-gradient(140deg, #f7f5fb, #edebf8);
+}
+.heroVisual::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -20%;
+    width: 36%;
+    background: linear-gradient(90deg, #f7f4fc, #f7f4fc00);
+    z-index: 1;
+}
+.heroVisualCore {
+    position: absolute;
+    inset: 8% 10% 8% 7%;
+    display: grid;
+    place-items: center;
+}
+.heroVisualCore img {
+    display: block;
+    width: min(72%, 500px);
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 24px 27px #36305d20);
+}
+.heroVisualCaption {
+    position: absolute;
+    bottom: 3%;
+    right: 4%;
+    color: #625e76;
+    font-size: 0.79rem;
+    font-weight: 580;
+}
+.heroAgent {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 160px;
+    padding: 10px 14px;
+    border: 1px solid #e8e4f1;
+    border-radius: 13px;
+    background: #fffffff0;
+    box-shadow: 0 15px 32px #302b5f14;
+}
+.heroAgentMark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    place-items: center;
+    border-radius: 10px;
+    background: #eeeafa;
+    color: var(--brand);
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+.heroAgent small,
+.heroAgent strong {
+    display: block;
+}
+.heroAgent small {
+    color: #77718e;
+    font-size: 0.63rem;
+    font-weight: 720;
+    letter-spacing: 0.07em;
+}
+.heroAgent strong {
+    color: #312b5b;
+    font-size: 0.89rem;
+    line-height: 1.35;
+}
+.heroAgentReception {
+    top: 14%;
+    left: 5%;
+}
+.heroAgentOperations {
+    top: 34%;
+    right: 4%;
+}
+.heroAgentManager {
+    right: 7%;
+    bottom: 14%;
+}
+.strategySection {
+    padding-block: clamp(64px, 7vw, 96px);
+}
+.workforceSection {
+    background: #fff;
+}
+.strategyIntro {
+    max-width: 760px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+.strategyIntro h2 {
+    margin-top: 12px;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    text-wrap: balance;
+}
+.strategyIntro p {
+    margin-top: 15px;
+    font-size: 1.04rem;
+}
+.agentGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+.agentCard {
+    min-width: 0;
+    padding: 27px 27px 29px;
+    border: 1px solid #e5e5ef;
+    border-radius: 18px;
+    background: linear-gradient(150deg, #fff, #f8f7fc);
+    box-shadow: 0 9px 27px #312b5c06;
+}
+.agentCard:nth-child(2),
+.agentCard:nth-child(5) {
+    background: linear-gradient(150deg, #fff, #f7faef);
+}
+.agentIcon {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border-radius: 14px;
+    background: #eeeaf8;
+    color: var(--brand);
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-bottom: 21px;
+}
+.agentCard:nth-child(2) .agentIcon,
+.agentCard:nth-child(5) .agentIcon {
+    background: #eaf4dc;
+    color: #587e31;
+}
+.agentRole {
+    display: block;
+    color: #777393;
+    font-size: 0.79rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.agentCard h3 {
+    margin-top: 4px;
+    font-size: 1.22rem;
+}
+.agentCard p {
+    margin-top: 11px;
+    font-size: 0.97rem;
+    line-height: 1.6;
+}
+.strategyNote {
+    max-width: 850px;
+    margin: 22px auto 0;
+    color: #626575;
+    font-size: 0.87rem;
+    text-align: center;
+}
+.workflowSection {
+    background: #faf9fd;
+}
+.workflowSection .sectionLead .strategyLabel {
+    grid-column: 1 / -1;
+    margin-bottom: -13px;
+}
+.dataLens {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 155px;
+    padding: 26px 4%;
+    border-top: 1px solid #e9ebf0;
+    background: linear-gradient(125deg, #f5f3fb, #f7faef);
+}
+.dataLens span,
+.dataLens strong {
+    display: grid;
+    min-height: 76px;
+    flex: 1;
+    place-items: center;
+    padding: 12px;
+    border: 1px solid #e5e4ed;
+    border-radius: 12px;
+    background: #fff;
+    color: #37364d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+}
+.dataLens strong {
+    border-color: #cce1b1;
+    background: #eef7e3;
+    color: #345624;
+}
+.dataLens .ico {
+    width: 13px;
+    color: #8176b9;
+}
+.productLead {
+    max-width: 760px;
+}
+.productLead h2 {
+    margin-top: 10px;
+    text-wrap: balance;
+}
+.productLead p {
+    max-width: 660px;
+    margin-top: 12px;
+}
+#san-pham .productHeading {
+    align-items: end;
+}
+#san-pham .seeModels {
+    flex: none;
+}
+.workspace {
+    min-height: 0;
+    aspect-ratio: auto;
+}
+.productCurrent {
+    overflow: hidden;
+    border: 1px solid #e0deeb;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 14px 38px #2d2a4f0d;
+}
+.productCurrentVisual {
+    position: relative;
+    display: grid;
+    height: 310px;
+    place-items: center;
+    background: radial-gradient(circle at 68% 10%, #e7f2d5, transparent 45%), linear-gradient(130deg, #f7f5fc, #edeaf8);
+}
+.productCurrentVisual img {
+    display: block;
+    width: auto;
+    max-height: 280px;
+    object-fit: contain;
+}
+.productCurrentVisual span {
+    position: absolute;
+    top: 17px;
+    left: 19px;
+    padding: 7px 11px;
+    border: 1px solid #e5e3ee;
+    border-radius: 7px;
+    background: #ffffffed;
+    color: var(--brand);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.productCurrentDetails {
+    min-height: 165px;
+    padding: 21px 25px;
+}
+.productDetail h3 {
+    font-size: 1.16rem;
+}
+.productDetail p {
+    margin-top: 5px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+.productCurrentDetails > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 11px;
+    color: var(--brand);
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+.productCurrentDetails > a:hover {
+    color: #5b8530;
+}
+.automationSection {
+    color: #fff;
+    background: linear-gradient(115deg, #302a60, #514994 70%, #6a60a3);
+}
+.automationLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+    align-items: center;
+    gap: clamp(42px, 6vw, 90px);
+}
+.automationSection .strategyLabel,
+.automationSection .strategyLink {
+    color: #d7edba;
+}
+.automationIntro h2 {
+    max-width: 520px;
+    margin-top: 17px;
+    color: #fff;
+    font-size: clamp(2rem, 3vw, 2.7rem);
+}
+.automationIntro p {
+    max-width: 510px;
+    margin-top: 19px;
+    color: #eceaf9;
+}
+.strategyLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    font-weight: 650;
+}
+.strategyLink:hover {
+    color: #fff;
+}
+.automationSteps {
+    display: grid;
+    gap: 11px;
+}
+.automationSteps article {
+    display: flex;
+    gap: 18px;
+    padding: 23px 24px;
+    border: 1px solid #ffffff3c;
+    border-radius: 16px;
+    background: #ffffff14;
+}
+.automationSteps article > span {
+    color: #d7edba;
+    font-size: 0.92rem;
+    font-weight: 750;
+}
+.automationSteps h3 {
+    color: #fff;
+    font-size: 1.09rem;
+}
+.automationSteps p {
+    margin-top: 5px;
+    color: #efedfa;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+.modelsIntro {
+    max-width: 750px;
+    margin: 14px auto 0;
+}
+.ecosystemMap {
+    display: grid;
+    gap: 24px;
+    width: 100%;
+    min-height: 425px;
+    align-content: center;
+    padding: clamp(26px, 4vw, 48px);
+    border: 1px solid #e3dff0;
+    border-radius: 26px;
+    background: radial-gradient(circle at 75% 20%, #edf5e0, transparent 45%), linear-gradient(145deg, #faf9fe, #f0eef9);
+}
+.ecosystemCore {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid #e2dfec;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 15px 38px #36305e0d;
+}
+.ecosystemCore img {
+    width: 135px;
+    height: auto;
+}
+.ecosystemCore span {
+    color: var(--brand);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.ecosystemChannels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.ecosystemChannels div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 16px;
+    border: 1px solid #e5e4ed;
+    border-radius: 14px;
+    background: #fff;
+    color: #34344a;
+    font-size: 0.93rem;
+    font-weight: 650;
+}
+.ecosystemChannels .ico {
+    color: var(--brand);
+}
+.ecosystemChannels small {
+    display: block;
+    color: #777393;
+    font-size: 0.7rem;
+    font-weight: 520;
+}
+@media (max-width: 990px) {
+    .opening .coverCopy {
+        min-height: 540px;
+    }
+    .opening .coverCopy h1 {
+        max-width: 55%;
+        font-size: clamp(2.25rem, 4.2vw, 3.1rem);
+    }
+    .agentGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .automationLayout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+@media (max-width: 760px) {
+    .opening .coverCopy {
+        min-height: 0;
+        padding: 38px 0 10px;
+    }
+    .opening .coverCopy h1 {
+        max-width: 100%;
+        font-size: clamp(2.15rem, 8.3vw, 3rem);
+    }
+    .opening .coverCopy p {
+        max-width: 520px;
+        margin: 16px auto 21px;
+    }
+    .heroVisual {
+        position: relative;
+        width: 100%;
+        height: clamp(310px, 83vw, 440px);
+        margin-top: 6px;
+    }
+    .heroVisual::before {
+        display: none;
+    }
+    .heroVisualCore {
+        inset: 4% 9% 5%;
+    }
+    .heroVisualCore img {
+        width: min(68%, 330px);
+    }
+    .heroVisualCaption {
+        display: none;
+    }
+    .heroAgent {
+        min-width: 0;
+        padding: 7px 9px;
+        gap: 6px;
+        border-radius: 9px;
+    }
+    .heroAgentMark {
+        width: 27px;
+        height: 27px;
+        border-radius: 7px;
+    }
+    .heroAgent small {
+        font-size: 0.53rem;
+    }
+    .heroAgent strong {
+        font-size: 0.73rem;
+    }
+    .heroAgentReception {
+        top: 8%;
+        left: 4%;
+    }
+    .heroAgentOperations {
+        top: 34%;
+        right: 3%;
+    }
+    .heroAgentManager {
+        right: 4%;
+        bottom: 12%;
+    }
+    .heroEyebrow {
+        font-size: 0.72rem;
+        margin-bottom: 14px;
+    }
+    .strategySection {
+        padding-block: 54px;
+    }
+    .strategyIntro {
+        margin-bottom: 24px;
+        text-align: left;
+    }
+    .strategyIntro h2 {
+        font-size: 1.9rem;
+    }
+    .strategyIntro p {
+        font-size: 1rem;
+    }
+    .agentCard {
+        padding: 22px;
+    }
+    .workflowSection .sectionLead .strategyLabel {
+        margin-bottom: 0;
+    }
+    .dataLens {
+        flex-direction: column;
+        gap: 8px;
+        padding: 18px;
+    }
+    .dataLens span,
+    .dataLens strong {
+        width: 100%;
+        min-height: 42px;
+    }
+    .dataLens .ico {
+        transform: rotate(90deg);
+    }
+    #san-pham .productHeading {
+        align-items: start;
+    }
+    #san-pham .seeModels {
+        flex: initial;
+    }
+    .productCurrentVisual {
+        height: 280px;
+    }
+    .productCurrentVisual img {
+        max-height: 245px;
+    }
+}
+@media (max-width: 580px) {
+    .agentGrid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .agentCard {
+        padding: 18px 20px;
+    }
+    .agentIcon {
+        margin-bottom: 12px;
+    }
+    .agentCard p {
+        margin-top: 6px;
+    }
+    .automationSteps article {
+        padding: 18px;
     }
 }
