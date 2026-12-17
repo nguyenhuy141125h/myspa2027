@@ -494,9 +494,6 @@ h1 {
 #productTabs button:is(:hover, [aria-pressed="true"]) span {
     color: var(--violet);
 }
-.care {
-    background: #f6faf8;
-}
 .copyText {
     font-weight: 610;
     color: #4e4693;
@@ -558,9 +555,6 @@ footer {
     #productTabs button {
         padding: 12px 16px;
     }
-    .care {
-        padding: 60px 0;
-    }
     .menu {
         width: 100%;
     }
@@ -575,9 +569,6 @@ footer {
         gap: 18px;
     }
 
-    .care {
-        padding: 44px 0;
-    }
     .consult {
         padding: 21px 16px;
     }
@@ -687,9 +678,6 @@ h2 {
     clip-path: inset(0 -100vmax);
     background: #f8f9fd;
 }
-.care {
-    background: white;
-}
 #productTabs button[aria-pressed="true"] {
     background: white;
     box-shadow: 0 8px 26px #4038620c;
@@ -733,9 +721,6 @@ h2 {
     }
     .mobileShow {
         padding: 48px 0;
-    }
-    .care {
-        padding-bottom: 48px;
     }
     #giai-phap {
         padding-top: 48px;
@@ -1595,12 +1580,8 @@ header .brand img {
     box-shadow: inset 0 0 0 1px #37224d03;
 }
 
-.care,
 #bao-cao {
     background: #f5f7fa;
-}
-.care {
-    padding-block: 84px;
 }
 .consult,
 .menu,
@@ -1748,7 +1729,6 @@ dialog {
         padding-inline: 18px;
     }
     #san-pham,
-    .care,
     .mobileShow,
     .models,
     #bao-cao {
@@ -2116,6 +2096,25 @@ dialog {
     gap: 28px;
     flex-wrap: wrap;
 }
+.consultDraft {
+    padding: 11px 0;
+    border: 0;
+    background: transparent;
+    color: var(--brand);
+    font: inherit;
+    font-weight: 680;
+    cursor: pointer;
+}
+.consultDraft:hover,
+.consultDraft:focus-visible {
+    color: #6a9c27;
+}
+#tu-van .consult > .consultNote {
+    margin: 12px 0 0;
+    color: #59576b;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
 #tu-van .btn {
     width: auto;
     margin: 0;
@@ -2259,6 +2258,15 @@ dialog {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(24px, 2.55vw, 38px);
     margin: clamp(38px, 4.1vw, 58px) 0 46px;
+}
+.modelPhoto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.6;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 18px;
 }
 #mo-hinh .modelGroup h3 {
     margin: 0 0 16px;
@@ -2523,6 +2531,15 @@ dialog {
     background-position: 100% 100%;
     transform: translateX(-73%);
 }
+.salonFilm:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+}
+@media (hover: hover) {
+    .salonFilm:hover .filmTrack {
+        animation-play-state: paused;
+    }
+}
 .caseSlider {
     max-width: 1230px;
     width: 95%;
@@ -2647,18 +2664,12 @@ dialog {
     .clientCard {
         padding: 21px;
     }
-    .clients {
-        --frame: 210px;
-        --gutter: 9px;
-    }
     .clientIntro {
         margin-bottom: 26px;
     }
 }
 @media (max-width: 735px) {
     .clients {
-        --frame: clamp(152px, 42vw, 206px);
-        --gutter: 7px;
         padding: 40px 0 34px;
     }
     #clientsHeading {
@@ -2667,10 +2678,6 @@ dialog {
     }
     .clientIntro p {
         font-size: 0.93rem;
-    }
-    .tallPhoto,
-    .filmPair img {
-        border-radius: 10px;
     }
     .customerCards {
         grid-template-columns: 1fr;
@@ -2739,23 +2746,30 @@ dialog {
         }
     }
 }
-.salonFilm:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: -3px;
-}
-@media (hover: hover) {
-    .salonFilm:hover .filmTrack {
-        animation-play-state: paused;
-    }
-}
 
-/* 06. Cham soc khach hang va ung dung */
-#khach,
+/* 06. He sinh thai ung dung */
+.careVisual {
+    position: relative;
+    isolation: isolate;
+    min-height: 420px;
+    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+.careBackdrop {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    object-position: 56% center;
+    border-radius: 18px;
+    z-index: -1;
+}
 #ung-dung {
     padding: clamp(60px, 6vw, 88px) 0;
-}
-#khach {
-    background: #f5f7fa;
 }
 .claritySplit {
     display: grid;
@@ -2837,26 +2851,6 @@ dialog {
 }
 .featureLink:hover {
     color: var(--iris);
-}
-.careVisual {
-    position: relative;
-    isolation: isolate;
-    min-height: 420px;
-    padding: 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-}
-.careBackdrop {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    object-fit: cover;
-    object-position: 56% center;
-    border-radius: 18px;
-    z-index: -1;
 }
 #ung-dung {
     background: white;
@@ -2967,7 +2961,6 @@ dialog {
     }
 }
 @media (max-width: 760px) {
-    #khach,
     #ung-dung,
     #bao-cao {
         padding: 46px 0;
@@ -2975,10 +2968,6 @@ dialog {
     .claritySplit {
         grid-template-columns: 1fr;
         gap: 26px;
-    }
-    .careVisual {
-        order: 2;
-        min-height: 340px;
     }
     .clarityCopy h2 {
         font-size: clamp(1.76rem, 5.8vw, 2.05rem);
@@ -2999,9 +2988,6 @@ dialog {
     }
     .simpleTicks small {
         font-size: 0.94rem;
-    }
-    .careBackdrop {
-        border-radius: 14px;
     }
     .beautyAppVisual {
         min-height: 468px;
@@ -3027,6 +3013,38 @@ dialog {
     .aiIcon .ico {
         height: 21px;
         width: 21px;
+    }
+}
+.care {
+    padding: clamp(60px, 6vw, 88px) 0;
+    background: #f5f7fa;
+}
+@media (max-width: 1060px) {
+    .clients {
+        --frame: 210px;
+        --gutter: 9px;
+    }
+}
+@media (max-width: 735px) {
+    .clients {
+        --frame: clamp(152px, 42vw, 206px);
+        --gutter: 7px;
+    }
+    .tallPhoto,
+    .filmPair img {
+        border-radius: 10px;
+    }
+}
+@media (max-width: 760px) {
+    .care {
+        padding: 46px 0;
+    }
+    .careVisual {
+        order: 2;
+        min-height: 340px;
+    }
+    .careBackdrop {
+        border-radius: 14px;
     }
 }
 .aiSectionHead .cap {
