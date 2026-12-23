@@ -379,6 +379,23 @@ new IntersectionObserver(([entry]) => {
     scheduleHeroScene();
 }, { threshold: 0.15 }).observe(heroStage);
 
+// Chuyển giữa các tình huống sử dụng AI.
+const scenarioChoices = all(".workflowChoices button");
+scenarioChoices.forEach((choice) => {
+    choice.addEventListener("click", () => {
+        scenarioChoices.forEach((button) => {
+            const selected = button === choice;
+            button.setAttribute("aria-pressed", String(selected));
+            document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
+        });
+    });
+});
+all("[data-workflow-preview]").forEach((link) => {
+    link.addEventListener("click", () => {
+        document.getElementById(link.dataset.workflowPreview).click();
+    });
+});
+
 // Chuyển nội dung góc nhìn dữ liệu giữa bố cục desktop và mobile.
 const aiChoices = all(".aiSelect");
 const aiPanels = Array.from(aiChoices, (choice) =>
@@ -611,7 +628,7 @@ $("#consult").addEventListener("click", () => {
     $("#draftKind").textContent = kind.toLowerCase();
     $("#draftNeed").textContent = need.charAt(0).toLowerCase() + need.slice(1);
     $("#draftAsk").textContent = $("#need").selectedIndex === 5
-        ? "Nhờ Myspa cho biết phạm vi thử nghiệm và thời điểm triển khai trợ lý AI."
+        ? "Nhờ Myspa tư vấn các tính năng AI Agent phù hợp và thời điểm triển khai."
         : "Nhờ bạn báo giá và tư vấn cách triển khai cho nhân viên.";
     setCopyState("default");
     openDialog("contact-panel");
