@@ -3357,6 +3357,22 @@ dialog {
     transform: none;
     transition-delay: 0.21s;
 }
+.laptopShell {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.laptopScreen {
+    position: absolute;
+    top: 6.995%;
+    left: 11.094%;
+    width: 77.812%;
+    height: 76.684%;
+    display: block;
+    object-fit: contain;
+    background: #f8f8f8;
+}
 .customerProfileAsset {
     position: relative;
     display: block;
