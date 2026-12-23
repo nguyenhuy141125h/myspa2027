@@ -510,9 +510,6 @@ $("#consult").addEventListener("click", () => {
     const need = $("#need").value;
     $("#draftKind").textContent = kind.toLowerCase();
     $("#draftNeed").textContent = need.charAt(0).toLowerCase() + need.slice(1);
-    $("#draftAsk").textContent = $("#need").selectedIndex === 5
-        ? "Nhờ Myspa chia sẻ định hướng AI Agent 2027 và thời điểm dự kiến công bố phạm vi tính năng."
-        : "Nhờ bạn báo giá và tư vấn cách triển khai cho nhân viên.";
     setCopyState("default");
     openDialog("contact-panel");
 });
