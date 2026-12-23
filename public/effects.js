@@ -3,7 +3,6 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => document.querySelectorAll(selector);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const hoverPointer = matchMedia("(hover: hover)");
 
 function scrollToSection(selector) {
     $(selector)?.scrollIntoView({
@@ -99,13 +98,13 @@ all("[data-scroll]").forEach((button) => {
 
 // Nội dung tính năng của phần mềm Myspa hiện tại.
 let currentTask = 0;
-const productViews = all("#san-pham [data-feature]");
+const productDetails = all(".productDetail");
 const taskTabs = all("[data-task-tab]");
 
 function showProduct(task = currentTask) {
     currentTask = Number(task);
-    productViews.forEach((view) => {
-        view.hidden = Number(view.dataset.feature) !== currentTask;
+    productDetails.forEach((detail) => {
+        detail.hidden = Number(detail.dataset.feature) !== currentTask;
     });
     taskTabs.forEach((button) => {
         button.setAttribute(
@@ -126,6 +125,8 @@ all("[data-show-task]").forEach((button) => {
         scrollToSection("#san-pham");
     });
 });
+$("#viewCare").addEventListener("click", () => showProduct(1));
+
 // Hai bộ chọn trong biểu mẫu. Các option, nhãn và biểu tượng đều có trong HTML.
 const chosenModel = $("#chosenModel");
 
@@ -315,86 +316,9 @@ $("#appConsult").addEventListener("click", () => {
     needPicker.choose(4);
     scrollToSection("#tu-van");
 });
-$("#aiConsult").addEventListener("click", () => needPicker.choose(5));
 
-$("#chainConsult").addEventListener("click", () => selectConsult(5, 3));
-
-// Ảnh giới thiệu đổi theo từng vai trò AI.
-const heroStage = $(".heroStage");
-const heroControls = $(".heroControls");
-const heroChoices = Array.from(heroControls.querySelectorAll("[aria-controls]"));
-const heroScenes = heroChoices.map((choice) =>
-    document.getElementById(choice.getAttribute("aria-controls")),
-);
-let heroIndex = 0;
-let heroManuallySelected = false;
-let heroVisible = false;
-let heroTimer;
-
-function showHeroScene(index) {
-    heroIndex = index;
-    heroChoices.forEach((choice, position) => {
-        const selected = position === heroIndex;
-        choice.setAttribute("aria-pressed", String(selected));
-        heroScenes[position].setAttribute("aria-hidden", String(!selected));
-    });
-}
-
-function scheduleHeroScene() {
-    clearTimeout(heroTimer);
-    if (
-        heroManuallySelected ||
-        reduceMotion.matches ||
-        !heroVisible ||
-        document.hidden ||
-        (hoverPointer.matches && heroStage.matches(":hover")) ||
-        heroChoices.some((choice) => choice.matches(":focus-visible"))
-    ) {
-        return;
-    }
-    heroTimer = setTimeout(() => {
-        showHeroScene((heroIndex + 1) % heroScenes.length);
-        scheduleHeroScene();
-    }, 5500);
-}
-
-heroControls.hidden = false;
-heroChoices.forEach((choice, index) => {
-    choice.addEventListener("click", () => {
-        heroManuallySelected = true;
-        showHeroScene(index);
-        scheduleHeroScene();
-    });
-});
-["mouseenter", "mouseleave"].forEach((event) => {
-    heroStage.addEventListener(event, scheduleHeroScene);
-});
-["focusin", "focusout"].forEach((event) => {
-    heroControls.addEventListener(event, () => requestAnimationFrame(scheduleHeroScene));
-});
-document.addEventListener("visibilitychange", scheduleHeroScene);
-reduceMotion.addEventListener("change", scheduleHeroScene);
-new IntersectionObserver(([entry]) => {
-    heroVisible = entry.intersectionRatio >= 0.15;
-    scheduleHeroScene();
-}, { threshold: 0.15 }).observe(heroStage);
-
-// Chuyển giữa các tình huống sử dụng AI.
-const scenarioChoices = all(".workflowChoices button");
-scenarioChoices.forEach((choice) => {
-    choice.addEventListener("click", () => {
-        scenarioChoices.forEach((button) => {
-            const selected = button === choice;
-            button.setAttribute("aria-pressed", String(selected));
-            document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
-        });
-    });
-});
-all("[data-workflow-preview]").forEach((link) => {
-    link.addEventListener("click", () => {
-        document.getElementById(link.dataset.workflowPreview).click();
-    });
-});
+// Nút tư vấn trong phần mở đầu.
+$("#launch").addEventListener("click", () => scrollToSection("#tu-van"));
 
 // Chuyển nội dung góc nhìn dữ liệu giữa bố cục desktop và mobile.
 const aiChoices = all(".aiSelect");
@@ -433,73 +357,32 @@ aiChoices.forEach((choice) =>
 aiMobile.addEventListener("change", placeAIPanels);
 chooseAI(activeAI);
 
-// Dải ảnh cuộn liên tục. Bản lặp chỉ dùng để nối hình ảnh khi sang vòng mới.
-const galleryViewport = $(".beautyGalleryViewport");
-const galleryGrid = $(".beautyGalleryGrid");
-const galleryCopy = galleryGrid.cloneNode(true);
-galleryCopy.setAttribute("aria-hidden", "true");
-galleryGrid.after(galleryCopy);
-
-let galleryManuallyPaused = false;
-let galleryVisible = false;
-let galleryFrame;
-let galleryCycle = 0;
-let galleryPosition = 0;
-let galleryTime = 0;
-
-function advanceGallery(time) {
-    const elapsed = Math.min(time - galleryTime, 50);
-    const distance = elapsed * (galleryCycle / 40000);
-    galleryPosition = (galleryPosition + distance) % galleryCycle;
-    galleryViewport.scrollLeft = galleryPosition;
-    galleryTime = time;
-    galleryFrame = requestAnimationFrame(advanceGallery);
+// Dải ảnh khách hàng, tạm dừng khi nhấn hoặc dùng bàn phím.
+const photoTrack = $(".filmTrack");
+const film = $(".salonFilm");
+function setFilmPaused(paused) {
+    photoTrack.classList.toggle("paused", paused);
+    film.setAttribute("aria-pressed", String(paused));
+    film.setAttribute(
+        "aria-label",
+        paused
+            ? "Dải ảnh khách hàng. Nhấn để tiếp tục chuyển ảnh."
+            : "Dải ảnh khách hàng. Nhấn để tạm dừng dải ảnh.",
+    );
 }
-
-function updateGallery() {
-    cancelAnimationFrame(galleryFrame);
-    if (
-        galleryManuallyPaused ||
-        reduceMotion.matches ||
-        !galleryVisible ||
-        !galleryCycle ||
-        galleryViewport.matches(":focus-within") ||
-        (hoverPointer.matches && galleryViewport.matches(":hover"))
-    ) {
-        return;
+setFilmPaused(reduceMotion.matches);
+reduceMotion.addEventListener("change", () =>
+    setFilmPaused(reduceMotion.matches),
+);
+film.addEventListener("click", () =>
+    setFilmPaused(!photoTrack.classList.contains("paused")),
+);
+film.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setFilmPaused(!photoTrack.classList.contains("paused"));
     }
-
-    galleryPosition = galleryViewport.scrollLeft % galleryCycle;
-    galleryTime = performance.now();
-    galleryFrame = requestAnimationFrame(advanceGallery);
-}
-
-function pauseGalleryAutoplay() {
-    galleryManuallyPaused = true;
-    updateGallery();
-}
-
-["mouseenter", "focusin"].forEach((eventName) => {
-    galleryViewport.addEventListener(eventName, updateGallery);
 });
-["mouseleave", "focusout"].forEach((eventName) => {
-    galleryViewport.addEventListener(eventName, () => requestAnimationFrame(updateGallery));
-});
-galleryViewport.addEventListener("touchstart", pauseGalleryAutoplay, {
-    passive: true,
-});
-galleryViewport.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") pauseGalleryAutoplay();
-});
-reduceMotion.addEventListener("change", updateGallery);
-new ResizeObserver(() => {
-    galleryCycle = galleryCopy.offsetLeft - galleryGrid.offsetLeft;
-    updateGallery();
-}).observe(galleryGrid);
-new IntersectionObserver(([entry]) => {
-    galleryVisible = entry.isIntersecting;
-    updateGallery();
-}).observe(galleryViewport);
 
 // Carousel câu chuyện: chỉ sắp xếp và hiện/ẩn các article đã viết sẵn.
 const customerCards = $(".customerCards");
@@ -628,7 +511,7 @@ $("#consult").addEventListener("click", () => {
     $("#draftKind").textContent = kind.toLowerCase();
     $("#draftNeed").textContent = need.charAt(0).toLowerCase() + need.slice(1);
     $("#draftAsk").textContent = $("#need").selectedIndex === 5
-        ? "Nhờ Myspa tư vấn các tính năng AI Agent phù hợp và thời điểm triển khai."
+        ? "Nhờ Myspa chia sẻ định hướng AI Agent 2027 và thời điểm dự kiến công bố phạm vi tính năng."
         : "Nhờ bạn báo giá và tư vấn cách triển khai cho nhân viên.";
     setCopyState("default");
     openDialog("contact-panel");
