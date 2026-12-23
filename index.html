@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Khám phá định hướng Myspa 2027: nền tảng vận hành ngành làm đẹp kết nối dữ liệu, đội ngũ và AI Agent để hỗ trợ bán hàng, chăm sóc khách hàng và tăng trưởng." />
+        <meta name="description" content="Myspa giúp spa, clinic, salon tóc và tiệm nail quản lý lịch hẹn, khách hàng, nhân viên, doanh thu và chăm sóc đa kênh trên cùng một nền tảng." />
         <title>
-            Myspa 2027 | Nền tảng vận hành ngành làm đẹp cùng AI
+            Myspa | Phần mềm quản lý Spa, Clinic, Salon tóc và Tiệm nail
         </title>
         <meta name="format-detection" content="telephone=no" />
         <link rel="icon" href="public/image/brand-mark.svg" />
@@ -16,7 +16,7 @@
     <body id="top">
         <header>
             <div class="wrap bar">
-                <a href="#top" class="brand"><img src="public/image/logo.webp" alt="Myspa" width="200" height="54" /></a>
+                <a href="#top" class="brand"><img src="public/image/logo.png" alt="Myspa" width="200" height="54" /></a>
                 <nav id="nav" aria-label="Điều hướng chính">
                     <a href="#top" aria-current="page">Trang chủ</a>
                     <a href="https://myspa.vn/ve-chung-toi">Về chúng tôi</a>
@@ -28,10 +28,6 @@
                         </button>
                         <div class="menu" id="solutions">
                             <div class="solutionColumn">
-                                <span class="menuHeading">Định hướng Myspa 2027</span>
-                                <button type="button" data-scroll="#doi-ngu-ai">
-                                    <span class="tile"><i class="fa-solid fa-sitemap ico" aria-hidden="true"></i></span><span>Đội ngũ AI Agent<small>Sáu vai trò trong định hướng Myspa 2027</small></span>
-                                </button>
                                 <span class="menuHeading">Phần mềm quản lý</span>
                                 <button type="button" data-show-task="0">
                                     <span class="tile"><i class="fa-regular fa-calendar-days ico" aria-hidden="true"></i></span><span>Lịch hẹn &amp; xếp ca<small>Kiểm tra giờ trống của kỹ thuật viên</small></span>
@@ -47,6 +43,9 @@
                                 </button>
                                 <button type="button" data-show-task="4">
                                     <span class="tile"><i class="fa-solid fa-coins ico" aria-hidden="true"></i></span><span>Lương &amp; hoa hồng<small>Đối chiếu tiền công theo lượt</small></span>
+                                </button>
+                                <button type="button" data-scroll="#bao-cao">
+                                    <span class="tile"><i class="fa-solid fa-sitemap ico" aria-hidden="true"></i></span><span>Tính năng AI<small>Lọc khách, giao việc và xem báo cáo</small></span>
                                 </button>
                             </div>
                             <div class="solutionColumn">
@@ -85,226 +84,53 @@
             </div>
         </header>
         <main>
-            <section class="opening" aria-label="Định hướng Myspa 2027">
+            <section class="opening" aria-label="Phần mềm Myspa">
                 <div class="wrap coverCopy">
-                    <span class="heroEyebrow">Định hướng Myspa 2027</span>
-                    <h1>Hệ điều hành<br />kinh doanh làm đẹp<br /><em>cùng AI</em></h1>
+                    <h1>Phần mềm quản lý<br /><em>ngành làm đẹp</em></h1>
                     <p>
-                        Kết nối hội thoại, lịch hẹn, khách hàng và doanh thu trên một nền tảng.
-                        Đội ngũ AI Agent được định hướng để hỗ trợ nhân viên xử lý công việc
-                        và giúp người quản lý đưa ra quyết định từ dữ liệu.
+                        Xếp lịch cho nhân viên, lưu hồ sơ và liệu trình của khách,
+                        theo dõi tiền đã thu trong cùng một phần mềm.
                     </p>
                     <div class="heroActions">
-                        <button class="btn" id="launch">Đăng ký tư vấn</button><a href="#doi-ngu-ai"><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i>Khám phá Myspa 2027</a>
+                        <button class="btn" id="launch">Đăng ký tư vấn</button><a href="#san-pham"><i class="fa-regular fa-bell ico" aria-hidden="true"></i>Xem phần mềm</a>
                     </div>
                 </div>
-                <div class="heroVisual" aria-label="Giao diện Myspa hiện tại kết nối với định hướng đội ngũ AI Agent">
-                    <div class="heroVisualCore">
-                        <img src="public/image/myspa-manager-current.png" width="700" height="651" alt="Giao diện Myspa Manager hiện được giới thiệu trên website Myspa" />
-                        <span class="heroVisualCaption">Giao diện nền tảng Myspa hiện tại</span>
+                <div class="showreel" role="region" aria-roledescription="trình chiếu" aria-label="Myspa theo ngành nghề">
+                    <div id="sceneStage" tabindex="0" role="button" aria-label="Tạm dừng chuyển ảnh">
+                        <div class="frame current" data-industry="0" data-task="0" data-need="1" data-label="Spa" aria-hidden="true">
+                            <img class="splash" src="public/image/consult.webp" alt="" /><img class="laptopAsset" src="public/image/laptop-spa.webp" width="640" height="386" alt="" />
+                        </div>
+                        <div class="frame f1" data-industry="1" data-task="1" data-need="1" data-label="Clinic" aria-hidden="true">
+                            <img class="splash" src="public/image/doctor.webp" alt="" /><img class="laptopAsset" src="public/image/laptop-clinic.webp" width="640" height="386" alt="" />
+                        </div>
+                        <div class="frame f2" data-industry="2" data-task="4" data-need="2" data-label="Salon tóc" aria-hidden="true">
+                            <img class="splash" src="public/image/stylist.webp" alt="" /><img class="laptopAsset" src="public/image/laptop-salon.webp" width="640" height="386" alt="" />
+                        </div>
+                        <div class="frame" data-industry="3" data-task="3" data-need="0" data-label="Nail &amp; Mi" aria-hidden="true">
+                            <img class="splash" src="public/image/manicure.webp" alt="" /><img class="laptopAsset" src="public/image/laptop-nail.webp" width="640" height="386" alt="" />
+                        </div>
                     </div>
-                    <div class="heroAgent heroAgentReception"><span class="heroAgentMark" aria-hidden="true">R</span><span><small>AI AGENT 2027</small><strong>Receptionist</strong></span></div>
-                    <div class="heroAgent heroAgentOperations"><span class="heroAgentMark" aria-hidden="true">O</span><span><small>AI AGENT 2027</small><strong>Operations</strong></span></div>
-                    <div class="heroAgent heroAgentManager"><span class="heroAgentMark" aria-hidden="true">BM</span><span><small>AI AGENT 2027</small><strong>Business Manager</strong></span></div>
                 </div>
             </section>
-            <section class="benefitBand" aria-label="Ba trụ cột của định hướng Myspa 2027">
+            <section class="benefitBand" aria-label="Ba cách Myspa hỗ trợ vận hành">
                 <div class="wrap benefitInner">
-                    <a href="#doi-ngu-ai">
-                        <i class="fa-solid fa-people-group roseArt artIcon ico" aria-hidden="true"></i>
-                        <span><strong>Đội ngũ AI theo từng vai trò</strong><span>Từ tiếp nhận yêu cầu đến bán hàng, chăm sóc lại và vận hành.</span></span></a>
-                    <a href="#san-pham">
-                        <i class="fa-solid fa-layer-group goldArt artIcon ico" aria-hidden="true"></i>
-                        <span><strong>Dữ liệu trên một nền tảng</strong><span>Hồ sơ khách, lịch hẹn, công việc và doanh thu được kết nối.</span></span></a>
-                    <a href="#bao-cao">
-                        <i class="fa-solid fa-chart-line blueArt artIcon ico" aria-hidden="true"></i>
-                        <span><strong>Quyết định dựa trên dữ liệu</strong><span>Nhìn rõ cơ hội tư vấn, khách cần chăm sóc và hiệu quả từng kênh.</span></span></a>
+                    <a href="#bao-cao" data-ai-target="ai-care">
+                        <i class="fa-solid fa-heart roseArt artIcon ico" aria-hidden="true"></i>
+                        <span><strong>Chăm sóc đa kênh</strong><span>Theo dõi tin nhắn từ Facebook và Zalo trong
+                                cùng hồ sơ khách.</span></span></a>
+                    <a href="#bao-cao" data-ai-target="ai-tasks">
+                        <i class="fa-solid fa-wallet goldArt artIcon ico" aria-hidden="true"></i>
+                        <span><strong>Giao việc đúng người</strong><span>Phân công tư vấn viên và nhắc gọi lại theo giờ
+                                khách hẹn.</span></span></a>
+                    <a href="#bao-cao" data-ai-target="ai-revenue">
+                        <i class="fa-solid fa-store blueArt artIcon ico" aria-hidden="true"></i>
+                        <span><strong>Doanh thu theo nguồn khách</strong><span>So sánh số lịch hẹn và số tiền đã thu từ từng
+                                kênh.</span></span></a>
                 </div>
             </section>
-            <section class="strategySection workforceSection" id="doi-ngu-ai" aria-labelledby="workforceHeading">
-                <div class="wrap">
-                    <div class="strategyIntro">
-                        <span class="strategyLabel">Định hướng Myspa 2027</span>
-                        <h2 id="workforceHeading">Gặp đội ngũ AI Agent cho doanh nghiệp làm đẹp</h2>
-                        <p>Mỗi Agent tập trung vào một nhóm công việc. Khi cùng sử dụng dữ liệu trên Myspa, các vai trò này hướng tới việc hỗ trợ nhân viên xử lý yêu cầu nhanh hơn và giúp người quản lý theo dõi toàn bộ hoạt động.</p>
-                    </div>
-                    <div class="agentGrid">
-                        <article class="agentCard">
-                            <span class="agentIcon" aria-hidden="true">BM</span>
-                            <span class="agentRole">Business Manager</span>
-                            <h3>Quản lý kinh doanh</h3>
-                            <p>Tổng hợp lịch hẹn, doanh thu và công việc để người quản lý nhận ra điểm cần chú ý.</p>
-                        </article>
-                        <article class="agentCard">
-                            <span class="agentIcon" aria-hidden="true">SA</span>
-                            <span class="agentRole">Sales</span>
-                            <h3>Tư vấn bán hàng</h3>
-                            <p>Nhận diện khách đã quan tâm dịch vụ, gợi ý bước tư vấn tiếp theo cho nhân viên.</p>
-                        </article>
-                        <article class="agentCard">
-                            <span class="agentIcon" aria-hidden="true">RE</span>
-                            <span class="agentRole">Retention</span>
-                            <h3>Giữ chân khách hàng</h3>
-                            <p>Nhắc đội ngũ về khách sắp hết liệu trình hoặc lâu chưa quay lại để chăm sóc đúng lúc.</p>
-                        </article>
-                        <article class="agentCard">
-                            <span class="agentIcon" aria-hidden="true">MA</span>
-                            <span class="agentRole">Marketing</span>
-                            <h3>Tiếp thị phù hợp</h3>
-                            <p>Phân nhóm khách theo nhu cầu và lịch sử dịch vụ để đội ngũ chọn nội dung liên hệ phù hợp.</p>
-                        </article>
-                        <article class="agentCard">
-                            <span class="agentIcon" aria-hidden="true">RC</span>
-                            <span class="agentRole">Receptionist</span>
-                            <h3>Tiếp nhận khách</h3>
-                            <p>Tập hợp yêu cầu từ các kênh, xác định thông tin cần bổ sung trước khi đặt lịch hoặc chuyển tư vấn.</p>
-                        </article>
-                        <article class="agentCard">
-                            <span class="agentIcon" aria-hidden="true">OP</span>
-                            <span class="agentRole">Operations</span>
-                            <h3>Điều phối vận hành</h3>
-                            <p>Kết nối yêu cầu với người phụ trách và theo dõi tiến độ để công việc không bị bỏ sót.</p>
-                        </article>
-                    </div>
-                    <p class="strategyNote">Đây là định hướng vai trò AI cho Myspa 2027. Phạm vi tính năng và thời điểm triển khai sẽ được Myspa xác nhận khi tư vấn.</p>
-                </div>
-            </section>
-
-            <section class="workflowSection" id="quy-trinh" aria-labelledby="workflowHeading">
-                <div class="wrap">
-                    <div class="sectionLead">
-                        <span class="strategyLabel">Một yêu cầu, nhiều vai trò phối hợp</span>
-                        <h2 id="workflowHeading">Từ một tin nhắn đến một trải nghiệm liền mạch</h2>
-                        <p>Định hướng Myspa 2027 là để các AI Agent hỗ trợ từng bước trong cùng một hành trình, còn nhân viên và người quản lý quyết định những việc cần sự đánh giá của con người.</p>
-                    </div>
-                    <ol class="workflowSteps">
-                        <li>
-                            <span class="workflowIcon"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span>
-                            <span class="workflowNumber">01</span>
-                            <h3>Tiếp nhận yêu cầu</h3>
-                            <p>Receptionist tập hợp hội thoại từ các kênh và ghi nhận nhu cầu ban đầu của khách.</p>
-                        </li>
-                        <li>
-                            <span class="workflowIcon"><i class="fa-regular fa-calendar-days ico" aria-hidden="true"></i></span>
-                            <span class="workflowNumber">02</span>
-                            <h3>Đề xuất bước tiếp theo</h3>
-                            <p>Sales nhận diện khách cần tư vấn; Operations chuyển yêu cầu đến đúng nhân viên phụ trách.</p>
-                        </li>
-                        <li>
-                            <span class="workflowIcon"><i class="fa-regular fa-address-card ico" aria-hidden="true"></i></span>
-                            <span class="workflowNumber">03</span>
-                            <h3>Phục vụ có ngữ cảnh</h3>
-                            <p>Nhân viên xem lịch hẹn, dịch vụ đã dùng và ghi chú trong hồ sơ trước khi phục vụ.</p>
-                        </li>
-                        <li>
-                            <span class="workflowIcon"><i class="fa-solid fa-chart-line ico" aria-hidden="true"></i></span>
-                            <span class="workflowNumber">04</span>
-                            <h3>Học từ kết quả</h3>
-                            <p>Retention nhắc chăm sóc lại; Business Manager giúp quản lý nhìn rõ lịch hẹn và doanh thu.</p>
-                        </li>
-                    </ol>
-                </div>
-            </section>
-
-            <section id="bao-cao" aria-labelledby="journeyTitle">
-                <div class="wrap" id="giai-phap">
-                    <div class="aiSectionHead">
-                        <h2 id="journeyTitle">
-                            Biến dữ liệu thành cơ hội tăng trưởng
-                        </h2>
-                        <p>
-                            Mỗi cuộc trò chuyện, lịch hẹn và dịch vụ đã dùng đều cho biết thêm về nhu cầu của khách.
-                            Định hướng Myspa 2027 là kết nối những dữ liệu này để đội ngũ nhận ra cơ hội bán hàng,
-                            chăm sóc lại và cải thiện hiệu quả kinh doanh.
-                        </p>
-                    </div>
-                    <div class="aiOverview aiInteractive">
-                        <div class="aiCapabilities" role="group" aria-label="Khám phá các cơ hội từ dữ liệu">
-                            <div class="aiChoice">
-                                <button type="button" class="aiSelect" id="ai-care" aria-pressed="true" aria-controls="detail-ai-care">
-                                     <span class="aiIcon pink"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span><span><strong>Hiểu nhu cầu khách hàng</strong><small>Đặt hội thoại trong ngữ cảnh hồ sơ và lịch sử dịch vụ.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                            <div class="aiChoice">
-                                <button type="button" class="aiSelect" id="ai-sales" aria-pressed="false" aria-controls="detail-ai-sales">
-                                    <span class="aiIcon orange"><i class="fa-solid fa-users ico" aria-hidden="true"></i></span><span><strong>Tư vấn và bán thêm phù hợp</strong><small>Chú ý khách đã hỏi dịch vụ hoặc sắp hết gói.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                            <div class="aiChoice">
-                                <button type="button" class="aiSelect" id="ai-tasks" aria-pressed="false" aria-controls="detail-ai-tasks">
-                                    <span class="aiIcon"><i class="fa-solid fa-list-check ico" aria-hidden="true"></i></span><span><strong>Theo dõi việc cần xử lý</strong><small>Biết yêu cầu nào cần người phụ trách hoặc phản hồi tiếp.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                            <div class="aiChoice">
-                                <button type="button" class="aiSelect" id="ai-marketing" aria-pressed="false" aria-controls="detail-ai-marketing">
-                                    <span class="aiIcon teal"><i class="fa-solid fa-bullhorn ico" aria-hidden="true"></i></span><span><strong>Giữ kết nối với khách</strong><small>Nhận ra khách sắp hết liệu trình hoặc lâu chưa quay lại.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                            <div class="aiChoice">
-                                <button type="button" class="aiSelect" id="ai-revenue" aria-pressed="false" aria-controls="detail-ai-revenue">
-                                     <span class="aiIcon blue"><i class="fa-solid fa-chart-column ico" aria-hidden="true"></i></span><span><strong>Đo hiệu quả từng kênh</strong><small>Đối chiếu lịch hẹn và doanh thu theo nguồn khách.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="aiVisual" id="aiHome">
-                            <div class="aiDetailCard" id="detail-ai-care" role="region" aria-labelledby="ai-care">
-                                <div class="featureIntro aiDetailIntro">
-                                    <h3>Hiểu khách từ toàn bộ hành trình</h3>
-                                    <p>
-                                        Khi hội thoại được đặt cạnh hồ sơ, lịch hẹn và dịch vụ đã dùng,
-                                        nhân viên có thêm ngữ cảnh để tư vấn phù hợp với từng khách.
-                                    </p>
-                                </div>
-                                <div class="dataLens" aria-label="Dữ liệu được kết nối"><span>Hội thoại đa kênh</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><span>Hồ sơ khách hàng</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><strong>Tư vấn có ngữ cảnh</strong></div>
-                            </div>
-                            <div class="aiDetailCard" id="detail-ai-sales" role="region" aria-labelledby="ai-sales" hidden>
-                                <div class="featureIntro aiDetailIntro">
-                                    <h3>Đề xuất đúng dịch vụ cho đúng nhu cầu</h3>
-                                    <p>
-                                        Khách đã hỏi dịch vụ nhưng chưa đặt lịch, hoặc sắp hết gói đã mua,
-                                        là những cơ hội cần theo dõi. AI Agent được định hướng để gợi ý bước tư vấn tiếp theo cho nhân viên.
-                                    </p>
-                                </div>
-                                <div class="dataLens" aria-label="Dữ liệu được kết nối"><span>Nhu cầu đã hỏi</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><span>Trạng thái đặt lịch</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><strong>Cơ hội tư vấn</strong></div>
-                            </div>
-                            <div class="aiDetailCard" id="detail-ai-tasks" role="region" aria-labelledby="ai-tasks" hidden>
-                                <div class="featureIntro aiDetailIntro">
-                                    <h3>Không để yêu cầu bị bỏ sót</h3>
-                                    <p>
-                                        Yêu cầu mới cần có người phụ trách và trạng thái rõ ràng.
-                                        Operations Agent được định hướng để hỗ trợ điều phối và nhắc nhân viên xử lý.
-                                    </p>
-                                </div>
-                                <div class="dataLens" aria-label="Dữ liệu được kết nối"><span>Yêu cầu mới</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><span>Người phụ trách</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><strong>Tiến độ xử lý</strong></div>
-                            </div>
-                            <div class="aiDetailCard" id="detail-ai-marketing" role="region" aria-labelledby="ai-marketing" hidden>
-                                <div class="featureIntro aiDetailIntro">
-                                    <h3>Chăm sóc lại đúng lúc</h3>
-                                    <p>
-                                        Lịch sử dịch vụ cho biết khách sắp hết liệu trình hoặc lâu chưa quay lại.
-                                        Retention Agent được định hướng để gợi ý thời điểm liên hệ; nhân viên chọn nội dung phù hợp.
-                                    </p>
-                                </div>
-                                <div class="dataLens" aria-label="Dữ liệu được kết nối"><span>Lịch sử dịch vụ</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><span>Chu kỳ quay lại</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><strong>Chăm sóc phù hợp</strong></div>
-                            </div>
-                            <div class="aiDetailCard" id="detail-ai-revenue" role="region" aria-labelledby="ai-revenue" hidden>
-                                <div class="featureIntro aiDetailIntro">
-                                    <h3>Nhìn rõ kênh tạo ra kết quả</h3>
-                                    <p>
-                                        So sánh nguồn khách với lịch hẹn và doanh thu đã thu để biết kênh nào cần đầu tư thêm,
-                                        thay vì chỉ nhìn số lượng tin nhắn đến.
-                                    </p>
-                                </div>
-                                <div class="dataLens" aria-label="Dữ liệu được kết nối"><span>Nguồn khách</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><span>Lịch hẹn</span><i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i><strong>Doanh thu thực thu</strong></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <section id="san-pham" class="wrap section">
                 <div class="productHeading">
-                    <div class="productLead"><span class="strategyLabel">Nền tảng vận hành</span><h2>Mọi hoạt động kinh doanh trên cùng một nền tảng</h2><p>AI cần dữ liệu có ngữ cảnh. Myspa kết nối lịch hẹn, hồ sơ khách hàng, thu chi, kho và công việc hằng ngày để đội ngũ có một nguồn thông tin thống nhất.</p></div>
+                    <h2>Quản lý từ lịch hẹn đến doanh thu</h2>
                     <a class="seeModels" href="#mo-hinh">Xem 20 mô hình kinh doanh</a>
                 </div>
                 <div class="product">
@@ -334,21 +160,62 @@
                         </div>
                     </div>
                     <div class="workspace">
-                        <div class="productCurrent">
-                            <div class="productCurrentVisual">
-                                <img src="public/image/myspa-manager-current.png" width="700" height="651" alt="Giao diện phần mềm Myspa Manager đang được công bố trên website Myspa" loading="lazy" />
-                                <span>Giao diện Myspa hiện tại</span>
-                            </div>
-                            <div class="productCurrentDetails">
-                                <div class="productDetail" data-feature="0"><h3>Lịch hẹn &amp; xếp ca</h3><p>Nhân viên kiểm tra giờ trống, đặt lịch và sắp xếp người phục vụ cho từng dịch vụ.</p></div>
-                                <div class="productDetail" data-feature="1" hidden><h3>Hồ sơ &amp; liệu trình</h3><p>Lưu lịch sử dịch vụ, ghi chú chăm sóc và số buổi liệu trình còn lại của khách.</p></div>
-                                <div class="productDetail" data-feature="2" hidden><h3>Thu chi &amp; doanh thu</h3><p>Đối chiếu khoản đã thu, theo dõi dòng tiền và xem báo cáo kinh doanh theo thời gian.</p></div>
-                                <div class="productDetail" data-feature="3" hidden><h3>Kho &amp; vật tư</h3><p>Theo dõi sản phẩm nhập, xuất và tồn kho để chủ động chuẩn bị vật tư phục vụ.</p></div>
-                                <div class="productDetail" data-feature="4" hidden><h3>Lương &amp; hoa hồng</h3><p>Tính tiền công và hoa hồng dựa trên dịch vụ, ca làm việc và kết quả của nhân viên.</p></div>
-                                <a href="https://myspa.vn/" target="_blank" rel="noopener">Xem sản phẩm hiện tại trên myspa.vn <i class="fa-solid fa-arrow-up-right-from-square ico" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
+                        <img class="productImage" data-industry="0" data-feature="0" src="public/image/product/product-0-0.png" alt="Màn hình Myspa Manager: lịch hẹn và xếp ca cho Spa & Massage" width="1537" height="890" loading="lazy" />
+                        <img class="productImage" data-industry="0" data-feature="1" src="public/image/product/product-0-1.png" alt="Màn hình Myspa Manager: hồ sơ và liệu trình cho Spa & Massage" width="1537" height="962" loading="lazy" hidden />
+                        <img class="productImage" data-industry="0" data-feature="2" src="public/image/product/product-0-2.png" alt="Màn hình Myspa Manager: thu chi và doanh thu cho Spa & Massage" width="1537" height="996" loading="lazy" hidden />
+                        <img class="productImage" data-industry="0" data-feature="3" src="public/image/product/product-0-3.png" alt="Màn hình Myspa Manager: kho và vật tư cho Spa & Massage" width="1537" height="920" loading="lazy" hidden />
+                        <img class="productImage" data-industry="0" data-feature="4" src="public/image/product/product-0-4.png" alt="Màn hình Myspa Manager: lương và hoa hồng cho Spa & Massage" width="1537" height="890" loading="lazy" hidden />
+                        <img class="productImage" data-industry="1" data-feature="0" src="public/image/product/product-1-0.png" alt="Màn hình Myspa Manager: lịch hẹn và xếp ca cho Thẩm mỹ viện & Clinic" width="1537" height="890" loading="lazy" hidden />
+                        <img class="productImage" data-industry="1" data-feature="1" src="public/image/product/product-1-1.png" alt="Màn hình Myspa Manager: hồ sơ và liệu trình cho Thẩm mỹ viện & Clinic" width="1537" height="962" loading="lazy" hidden />
+                        <img class="productImage" data-industry="1" data-feature="2" src="public/image/product/product-1-2.png" alt="Màn hình Myspa Manager: thu chi và doanh thu cho Thẩm mỹ viện & Clinic" width="1537" height="996" loading="lazy" hidden />
+                        <img class="productImage" data-industry="1" data-feature="3" src="public/image/product/product-1-3.png" alt="Màn hình Myspa Manager: kho và vật tư cho Thẩm mỹ viện & Clinic" width="1537" height="920" loading="lazy" hidden />
+                        <img class="productImage" data-industry="1" data-feature="4" src="public/image/product/product-1-4.png" alt="Màn hình Myspa Manager: lương và hoa hồng cho Thẩm mỹ viện & Clinic" width="1537" height="890" loading="lazy" hidden />
+                        <img class="productImage" data-industry="2" data-feature="0" src="public/image/product/product-2-0.png" alt="Màn hình Myspa Manager: lịch hẹn và xếp ca cho Salon tóc" width="1537" height="890" loading="lazy" hidden />
+                        <img class="productImage" data-industry="2" data-feature="1" src="public/image/product/product-2-1.png" alt="Màn hình Myspa Manager: hồ sơ và liệu trình cho Salon tóc" width="1537" height="962" loading="lazy" hidden />
+                        <img class="productImage" data-industry="2" data-feature="2" src="public/image/product/product-2-2.png" alt="Màn hình Myspa Manager: thu chi và doanh thu cho Salon tóc" width="1537" height="996" loading="lazy" hidden />
+                        <img class="productImage" data-industry="2" data-feature="3" src="public/image/product/product-2-3.png" alt="Màn hình Myspa Manager: kho và vật tư cho Salon tóc" width="1537" height="920" loading="lazy" hidden />
+                        <img class="productImage" data-industry="2" data-feature="4" src="public/image/product/product-2-4.png" alt="Màn hình Myspa Manager: lương và hoa hồng cho Salon tóc" width="1537" height="890" loading="lazy" hidden />
+                        <img class="productImage" data-industry="3" data-feature="0" src="public/image/product/product-3-0.png" alt="Màn hình Myspa Manager: lịch hẹn và xếp ca cho Tiệm nail & mi" width="1537" height="890" loading="lazy" hidden />
+                        <img class="productImage" data-industry="3" data-feature="1" src="public/image/product/product-3-1.png" alt="Màn hình Myspa Manager: hồ sơ và liệu trình cho Tiệm nail & mi" width="1537" height="962" loading="lazy" hidden />
+                        <img class="productImage" data-industry="3" data-feature="2" src="public/image/product/product-3-2.png" alt="Màn hình Myspa Manager: thu chi và doanh thu cho Tiệm nail & mi" width="1537" height="996" loading="lazy" hidden />
+                        <img class="productImage" data-industry="3" data-feature="3" src="public/image/product/product-3-3.png" alt="Màn hình Myspa Manager: kho và vật tư cho Tiệm nail & mi" width="1537" height="920" loading="lazy" hidden />
+                        <img class="productImage" data-industry="3" data-feature="4" src="public/image/product/product-3-4.png" alt="Màn hình Myspa Manager: lương và hoa hồng cho Tiệm nail & mi" width="1537" height="890" loading="lazy" hidden />
                     </div>
+                </div>
+            </section>
+
+            <section class="workflowSection" id="quy-trinh" aria-labelledby="workflowHeading">
+                <div class="wrap">
+                    <div class="sectionLead">
+                        <h2 id="workflowHeading">Từ tin nhắn đầu tiên đến lần khách quay lại</h2>
+                        <p>Theo dõi yêu cầu mới, lịch hẹn, dịch vụ đã dùng và doanh thu của từng ngày trên Myspa.</p>
+                    </div>
+                    <ol class="workflowSteps">
+                        <li>
+                            <span class="workflowIcon"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span>
+                            <span class="workflowNumber">01</span>
+                            <h3>Tiếp nhận khách</h3>
+                            <p>Gom tin nhắn từ Facebook, Zalo và website; đánh dấu khách chưa được tư vấn.</p>
+                        </li>
+                        <li>
+                            <span class="workflowIcon"><i class="fa-regular fa-calendar-days ico" aria-hidden="true"></i></span>
+                            <span class="workflowNumber">02</span>
+                            <h3>Xếp lịch và giao việc</h3>
+                            <p>Lễ tân xem ca trống, đặt giờ hẹn và chỉ định nhân viên phục vụ.</p>
+                        </li>
+                        <li>
+                            <span class="workflowIcon"><i class="fa-regular fa-address-card ico" aria-hidden="true"></i></span>
+                            <span class="workflowNumber">03</span>
+                            <h3>Phục vụ và lưu hồ sơ</h3>
+                            <p>Lưu dịch vụ đã dùng, ghi chú từng buổi và số buổi còn lại của khách.</p>
+                        </li>
+                        <li>
+                            <span class="workflowIcon"><i class="fa-solid fa-chart-line ico" aria-hidden="true"></i></span>
+                            <span class="workflowNumber">04</span>
+                            <h3>Đối chiếu và chăm sóc lại</h3>
+                            <p>Đối chiếu tiền đã thu; nhắc khách có lịch sắp tới hoặc còn buổi liệu trình.</p>
+                        </li>
+                    </ol>
                 </div>
             </section>
 
@@ -356,6 +223,7 @@
                 <div class="wrap claritySplit">
                     <div class="careVisual">
                         <img class="careBackdrop" src="public/image/consult.webp" alt="Nhân viên spa tư vấn dịch vụ cho khách hàng" loading="lazy" />
+                        <img class="customerProfileAsset" src="public/image/customer-profile.webp" width="440" height="238" alt="Hồ sơ khách hàng minh hoạ: liệu trình chăm sóc da đã sử dụng 4/6 buổi, đã đặt lịch thứ Bảy lúc 09:30." loading="lazy" />
                     </div>
                     <div class="clarityCopy">
                         <div class="cap">Quản lý khách hàng</div>
@@ -384,29 +252,154 @@
                 </div>
             </section>
 
-            <section class="strategySection automationSection" id="tu-dong-hoa" aria-labelledby="automationHeading">
-                <div class="wrap automationLayout">
-                    <div class="automationIntro">
-                        <span class="strategyLabel">Định hướng 2027 · AI Workflow</span>
-                        <h2 id="automationHeading">Thiết kế quy trình cho cách cơ sở của bạn vận hành</h2>
-                        <p>Myspa hướng tới công cụ no-code để đội ngũ tự cấu hình cách dữ liệu, AI Agent và nhân viên phối hợp. Mục tiêu là giảm việc lặp lại nhưng vẫn giữ các bước kiểm tra quan trọng trong tay con người.</p>
-                        <a class="strategyLink" href="#tu-van">Trao đổi về nhu cầu tự động hóa <i class="fa-solid fa-arrow-right ico" aria-hidden="true"></i></a>
+            <section class="mobileShow" id="ung-dung" aria-labelledby="ownAppHeading">
+                <div class="wrap claritySplit">
+                    <div class="clarityCopy">
+                        <div class="cap">App thương hiệu & Zalo Mini App</div>
+                        <h2 id="ownAppHeading">
+                            Ứng dụng riêng cho<br class="desktopBreak" />
+                            khách hàng của bạn
+                        </h2>
+                        <p>
+                            Khách đặt lịch, xem liệu trình và mua sản phẩm trên
+                            ứng dụng mang thương hiệu của cơ sở bạn.
+                        </p>
+                        <ul class="simpleTicks">
+                            <li>
+                                <i class="fa-regular fa-calendar-days ico" aria-hidden="true"></i><span><b>Đặt lịch trực tuyến 24/7</b><small>Khách tự chọn dịch vụ và giờ hẹn trên ứng dụng.</small></span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-bag-shopping ico" aria-hidden="true"></i><span><b>Bán dịch vụ và sản phẩm online</b><small>Khách xem, đặt mua sản phẩm và gói dịch vụ.</small></span>
+                            </li>
+                            <li>
+                                <i class="fa-regular fa-gem ico" aria-hidden="true"></i><span><b>Chăm sóc thành viên thân thiết</b><small>Khách xem điểm tích lũy, ưu đãi và số buổi còn lại.</small></span>
+                            </li>
+                        </ul>
+                        <button class="btn" id="appConsult">
+                            Tư vấn thiết kế ứng dụng
+                        </button>
+                        <a class="featureLink appLink" href="https://myspa.vn/thiet-ke-zalo-mini-app-thuong-hieu" target="_blank" rel="noopener">Tìm hiểu Zalo Mini App
+                            <i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i></a>
                     </div>
-                    <div class="automationSteps" aria-label="Ba thành phần của quy trình được định hướng">
-                        <article><span>01</span><div><h3>Chọn điểm bắt đầu</h3><p>Yêu cầu mới, lịch hẹn sắp tới hoặc khách đến hạn liệu trình.</p></div></article>
-                        <article><span>02</span><div><h3>Đặt quy tắc phối hợp</h3><p>Quy định AI Agent nào hỗ trợ, công việc chuyển cho ai và khi nào cần nhắc lại.</p></div></article>
-                        <article><span>03</span><div><h3>Để con người kiểm soát</h3><p>Nhân viên duyệt nội dung gửi khách; quản lý theo dõi trạng thái và kết quả.</p></div></article>
+                    <div class="beautyAppVisual">
+                        <img class="appPreviewAsset" src="public/image/app-preview.webp" width="600" height="515" alt="Minh hoạ ứng dụng riêng An Nhiên Spa với chức năng đặt lịch, liệu trình, thành viên, mua sản phẩm và Zalo Mini App." loading="lazy" />
+                    </div>
+                </div>
+            </section>
+
+            <section id="bao-cao" aria-labelledby="journeyTitle">
+                <div class="wrap" id="giai-phap">
+                    <div class="aiSectionHead">
+                        <h2 id="journeyTitle">
+                            AI Agent hỗ trợ bán hàng và vận hành
+                        </h2>
+                        <p>
+                            Khi khách nhắn tin qua Facebook, Zalo hoặc website, AI Agent
+                            giúp tổng hợp hội thoại, nhận biết ai còn chờ tư vấn và nhắc
+                            nhân viên xử lý. Quản lý xem lịch hẹn và doanh thu theo từng
+                            kênh để biết nguồn khách nào hiệu quả.
+                        </p>
+                    </div>
+                    <div class="aiOverview aiInteractive">
+                        <div class="aiCapabilities" role="group" aria-label="Khám phá tính năng AI Agent">
+                            <div class="aiChoice">
+                                <button type="button" class="aiSelect" id="ai-care" aria-pressed="true" aria-controls="detail-ai-care">
+                                     <span class="aiIcon pink"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span><span><strong>Chăm sóc khách hàng tự động</strong><small>Xem hội thoại Facebook, Zalo và website trong một nơi.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="aiChoice">
+                                <button type="button" class="aiSelect" id="ai-sales" aria-pressed="false" aria-controls="detail-ai-sales">
+                                    <span class="aiIcon orange"><i class="fa-solid fa-users ico" aria-hidden="true"></i></span><span><strong>Khai thác khách hàng tiềm
+                                             năng</strong><small>Ưu tiên khách đã hỏi dịch vụ nhưng chưa đặt lịch.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="aiChoice">
+                                <button type="button" class="aiSelect" id="ai-tasks" aria-pressed="false" aria-controls="detail-ai-tasks">
+                                    <span class="aiIcon"><i class="fa-solid fa-list-check ico" aria-hidden="true"></i></span><span><strong>Tự động giao việc cho nhân
+                                             viên</strong><small>Giao yêu cầu mới cho nhân viên và kiểm tra tiến độ xử lý.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="aiChoice">
+                                <button type="button" class="aiSelect" id="ai-marketing" aria-pressed="false" aria-controls="detail-ai-marketing">
+                                    <span class="aiIcon teal"><i class="fa-solid fa-bullhorn ico" aria-hidden="true"></i></span><span><strong>Marketing &amp; chăm sóc
+                                             lại</strong><small>Tìm khách sắp đến hạn liệu trình hoặc lâu chưa quay lại.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="aiChoice">
+                                <button type="button" class="aiSelect" id="ai-revenue" aria-pressed="false" aria-controls="detail-ai-revenue">
+                                     <span class="aiIcon blue"><i class="fa-solid fa-chart-column ico" aria-hidden="true"></i></span><span><strong>Báo cáo doanh thu nhanh</strong><small>So sánh lịch hẹn và tiền đã thu theo từng kênh.</small></span><i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="aiVisual" id="aiHome">
+                            <div class="aiDetailCard" id="detail-ai-care" role="region" aria-labelledby="ai-care">
+                                <div class="featureIntro aiDetailIntro">
+                                    <h3>Chăm sóc khách trên mọi kênh</h3>
+                                    <p>
+                                        Tập trung các cuộc trò chuyện từ Zalo,
+                                        Facebook và website. AI hỗ trợ phản hồi
+                                        và chuyển yêu cầu cần tư vấn cho đúng
+                                        nhân viên.
+                                    </p>
+                                </div>
+                                <img class="aiDetailImage" src="public/image/ai-care.webp" width="620" height="460" alt="Hộp thư minh hoạ: 8 cuộc trò chuyện Facebook, 6 Zalo, 4 website. Trạng thái phản hồi và yêu cầu chuyển nhân viên." loading="lazy" />
+                            </div>
+                            <div class="aiDetailCard" id="detail-ai-sales" role="region" aria-labelledby="ai-sales" hidden>
+                                <div class="featureIntro aiDetailIntro">
+                                    <h3>Tìm đúng khách cần tư vấn</h3>
+                                    <p>
+                                        AI lọc khách đã hỏi về dịch vụ nhưng chưa
+                                        đặt hẹn, để tư vấn viên biết ai cần gọi
+                                        lại trước.
+                                    </p>
+                                </div>
+                                <img class="aiDetailImage" src="public/image/ai-leads.webp" width="620" height="460" alt="Danh sách minh hoạ: 18 khách quan tâm, 11 đã đặt lịch, 7 cần liên hệ, gồm 3 từ Facebook, 2 Zalo và 2 website." loading="lazy" />
+                            </div>
+                            <div class="aiDetailCard" id="detail-ai-tasks" role="region" aria-labelledby="ai-tasks" hidden>
+                                <div class="featureIntro aiDetailIntro">
+                                    <h3>Giao việc và theo dõi tự động</h3>
+                                    <p>
+                                        AI chuyển yêu cầu của khách đến bộ phận
+                                        phụ trách. Quản lý xem việc nào đang chờ,
+                                        đang xử lý hoặc đã hoàn tất.
+                                    </p>
+                                </div>
+                                <img class="aiDetailImage" src="public/image/ai-tasks.webp" width="620" height="460" alt="Bảng công việc minh hoạ: phản hồi yêu cầu mới, liên hệ khách tiềm năng, xác nhận lịch hẹn và chuẩn bị nội dung chăm sóc lại." loading="lazy" />
+                            </div>
+                            <div class="aiDetailCard" id="detail-ai-marketing" role="region" aria-labelledby="ai-marketing" hidden>
+                                <div class="featureIntro aiDetailIntro">
+                                    <h3>Chăm sóc khách quay lại đúng lúc</h3>
+                                    <p>
+                                        Từ lịch sử dịch vụ, AI gợi ý khách sắp
+                                        đến hạn liệu trình hoặc lâu chưa quay lại
+                                        để nhân viên chọn nội dung liên hệ.
+                                    </p>
+                                </div>
+                                <img class="aiDetailImage" src="public/image/ai-marketing.webp" width="620" height="460" alt="Minh hoạ các nhóm khách đến hạn liệu trình, lâu chưa quay lại hoặc sắp đến sinh nhật; nội dung chăm sóc chờ nhân viên duyệt." loading="lazy" />
+                            </div>
+                            <div class="aiDetailCard" id="detail-ai-revenue" role="region" aria-labelledby="ai-revenue" hidden>
+                                <div class="featureIntro aiDetailIntro">
+                                    <h3>
+                                        Xem doanh thu và lịch hẹn theo từng kênh
+                                    </h3>
+                                    <p>
+                                        Báo cáo cho biết tiền đã thu và số lịch
+                                        hẹn từ Facebook, Zalo, website; kèm danh
+                                        sách khách còn chờ tư vấn.
+                                    </p>
+                                </div>
+                                <img class="aiDetailImage" src="public/image/ai-revenue.webp" width="620" height="460" alt="Báo cáo minh hoạ: doanh thu đã thu 5.250.000 đồng, 11 lịch hẹn, 7 khách cần liên hệ. Facebook 2,7 triệu, Zalo 1,95 triệu, website 0,6 triệu." loading="lazy" />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section class="wrap models" id="mo-hinh" aria-labelledby="modelsHeading">
-                <span class="strategyLabel">Phù hợp với từng mô hình</span>
                 <h2 id="modelsHeading">
-                    <span>Một nền tảng cho nhiều</span>
-                    <span>mô hình kinh doanh làm đẹp</span>
+                    <span>Phần mềm quản lý chuyên biệt</span>
+                    <span>cho từng mô hình làm đẹp</span>
                 </h2>
-                <p class="modelsIntro">Spa, clinic, salon tóc và tiệm nail có quy trình phục vụ khác nhau. Myspa kết nối dữ liệu chung nhưng vẫn cho phép đội ngũ làm việc theo đặc thù của từng mô hình.</p>
                 <div id="modelsGrid">
                     <div class="modelGroup">
                         <h3>
@@ -507,58 +500,14 @@
                 </div>
                 <a class="btn" href="#tu-van">Đăng ký tư vấn</a>
             </section>
-            <section class="mobileShow" id="ung-dung" aria-labelledby="ownAppHeading">
-                <div class="wrap claritySplit">
-                    <div class="clarityCopy">
-                        <div class="cap">Hệ sinh thái kết nối</div>
-                        <h2 id="ownAppHeading">
-                            Kết nối khách hàng<br class="desktopBreak" />
-                            trên nhiều điểm chạm
-                        </h2>
-                        <p>
-                            App thương hiệu, Zalo Mini App và website giúp khách đặt lịch,
-                            xem liệu trình và tương tác với cơ sở. Định hướng 2027 là kết nối
-                            thêm các điểm chạm qua API để dữ liệu phục vụ một hành trình liền mạch.
-                        </p>
-                        <ul class="simpleTicks">
-                            <li>
-                                <i class="fa-regular fa-calendar-days ico" aria-hidden="true"></i><span><b>Đặt lịch trực tuyến 24/7</b><small>Khách tự chọn dịch vụ và giờ hẹn trên ứng dụng.</small></span>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-bag-shopping ico" aria-hidden="true"></i><span><b>Bán dịch vụ và sản phẩm online</b><small>Khách xem, đặt mua sản phẩm và gói dịch vụ.</small></span>
-                            </li>
-                            <li>
-                                <i class="fa-regular fa-gem ico" aria-hidden="true"></i><span><b>Chăm sóc thành viên thân thiết</b><small>Khách xem điểm tích lũy, ưu đãi và số buổi còn lại.</small></span>
-                            </li>
-                        </ul>
-                        <button class="btn" id="appConsult">
-                            Tư vấn thiết kế ứng dụng
-                        </button>
-                        <a class="featureLink appLink" href="https://myspa.vn/thiet-ke-zalo-mini-app-thuong-hieu" target="_blank" rel="noopener">Tìm hiểu Zalo Mini App
-                            <i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i></a>
-                    </div>
-                    <div class="beautyAppVisual">
-                        <div class="ecosystemMap" aria-label="Các điểm chạm kết nối với nền tảng Myspa">
-                            <div class="ecosystemCore"><img src="public/image/logo.webp" width="200" height="54" alt="Myspa" /><span>Nền tảng vận hành</span></div>
-                            <div class="ecosystemChannels">
-                                <div><i class="fa-solid fa-globe ico" aria-hidden="true"></i><span>Website</span></div>
-                                <div><i class="fa-solid fa-mobile-screen-button ico" aria-hidden="true"></i><span>App thương hiệu</span></div>
-                                <div><i class="fa-solid fa-comments ico" aria-hidden="true"></i><span>Zalo Mini App</span></div>
-                                <div><i class="fa-solid fa-calendar-check ico" aria-hidden="true"></i><span>Đặt lịch</span></div>
-                                <div><i class="fa-solid fa-credit-card ico" aria-hidden="true"></i><span>Thanh toán</span></div>
-                                <div><i class="fa-solid fa-code-branch ico" aria-hidden="true"></i><span>API <small>Định hướng 2027</small></span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <section id="khach-hang" class="clients" aria-labelledby="clientsHeading">
                 <div class="wrap clientIntro">
-                    <h2 id="clientsHeading">Đồng hành cùng doanh nghiệp làm đẹp thực tế</h2>
+                    <h2 id="clientsHeading">
+                        Hàng nghìn doanh nghiệp làm đẹp tin dùng Myspa
+                    </h2>
                     <p>
-                        Những câu chuyện dưới đây cho thấy các cơ sở đang dùng nền tảng Myspa
-                        để quản lý lịch hẹn, khách hàng và hoạt động tại chi nhánh.
+                        Xem cách các cơ sở dùng Myspa để xếp lịch, lưu hồ sơ
+                        khách và theo dõi hoạt động ở từng chi nhánh.
                     </p>
                 </div>
                 <div class="salonFilm" role="button" tabindex="0" aria-label="Dải ảnh khách hàng. Nhấn để tạm dừng dải ảnh.">
@@ -638,11 +587,11 @@
                                 </div>
                             </div>
                             <p>
-                                Myspa giúp đội ngũ Nbiyan quản lý nhân viên,
-                                tính lương và hoa hồng trên cùng một phần mềm,
-                                giảm công việc ghi chép thủ công.
+                                Thay vì kiểm kê và cộng chi phí bằng tay, quản
+                                lý salon có thể đối chiếu hàng tồn, doanh số và
+                                chi phí ngay trên Myspa.
                             </p>
-                            <a href="https://myspa.vn/phan-mem-quan-ly-salon-toc" aria-label="Xem nguồn trên Myspa, Nbiyan" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square ico" aria-hidden="true"></i></a>
+                            <a href="https://myspa.vn/" aria-label="Xem nguồn trên Myspa, Nbiyan" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square ico" aria-hidden="true"></i></a>
                         </article>
                         <article class="clientCard" hidden>
                             <div class="clientBio">
@@ -713,8 +662,8 @@
                             <p>Myspa có chức năng quản lý từ xa và báo cáo nhiều chi nhánh. Hãy cho biết số cơ sở và những dữ liệu cần theo dõi để được tư vấn cách triển khai phù hợp.</p>
                         </details>
                         <details>
-                            <summary>Định hướng AI Agent 2027 gồm những gì?<i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i></summary>
-                            <p>Myspa 2027 định hướng sáu vai trò AI Agent cho tiếp nhận khách, tư vấn bán hàng, chăm sóc lại, tiếp thị, điều phối và quản lý kinh doanh. Phạm vi tính năng và thời điểm triển khai sẽ được Myspa xác nhận khi tư vấn.</p>
+                            <summary>AI Agent hỗ trợ những công việc nào?<i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i></summary>
+                            <p>AI Agent hỗ trợ theo dõi hội thoại từ nhiều kênh, tìm khách đã hỏi dịch vụ nhưng chưa đặt lịch, giao việc cho nhân viên và tổng hợp báo cáo. Myspa sẽ trao đổi phạm vi áp dụng cho cơ sở của bạn khi tư vấn.</p>
                         </details>
                         <details>
                             <summary>Tôi có thể xem chi phí ở đâu?<i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i></summary>
@@ -726,11 +675,10 @@
             <section class="wrap" id="tu-van" aria-labelledby="consultTitle" data-industry="0">
                 <div class="advisorPhoto" aria-hidden="true"></div>
                 <div class="consult">
-                    <h2 id="consultTitle">Bắt đầu hành trình Myspa 2027 cùng chúng tôi</h2>
+                    <h2 id="consultTitle">Trao đổi cùng Myspa</h2>
                     <p>
-                        Chọn mô hình kinh doanh và nhu cầu để tạo lời nhắn tư vấn.
-                        Bạn có thể sao chép rồi gửi cho Myspa để trao đổi về giải pháp hiện có
-                        và định hướng AI 2027.
+                        Chọn loại hình kinh doanh và nhu cầu chính để tạo nội dung
+                        yêu cầu tư vấn. Bạn có thể sao chép rồi gửi cho Myspa.
                     </p>
                     <div id="chosenModel" hidden>
                         <span></span><button aria-label="Bỏ mô hình đã chọn">
@@ -781,7 +729,7 @@
                                 <option>Đối soát doanh thu và hoa hồng</option>
                                 <option>Quản lý chuỗi chi nhánh</option>
                                 <option>Ứng dụng mang thương hiệu riêng</option>
-                                <option>Định hướng AI Agent 2027</option>
+                                <option>AI Agent và chăm sóc đa kênh</option>
                             </select>
                             <button type="button" class="pickTrigger" role="combobox" aria-labelledby="needLabel" aria-controls="needMenu" aria-expanded="false" aria-haspopup="listbox">
                                 <span class="pickValue" data-value="0"><span class="pickIcon"><i class="fa-solid fa-calendar-check ico" aria-hidden="true"></i></span><span>Đặt lịch và xếp ca</span></span>
@@ -790,7 +738,7 @@
                                 <span class="pickValue" data-value="2" hidden><span class="pickIcon"><i class="fa-solid fa-chart-line ico" aria-hidden="true"></i></span><span>Đối soát doanh thu và hoa hồng</span></span>
                                 <span class="pickValue" data-value="3" hidden><span class="pickIcon"><i class="fa-solid fa-sitemap ico" aria-hidden="true"></i></span><span>Quản lý chuỗi chi nhánh</span></span>
                                 <span class="pickValue" data-value="4" hidden><span class="pickIcon"><i class="fa-solid fa-mobile-screen-button ico" aria-hidden="true"></i></span><span>Ứng dụng mang thương hiệu riêng</span></span>
-                                <span class="pickValue" data-value="5" hidden><span class="pickIcon"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span><span>Định hướng AI Agent 2027</span></span>
+                                <span class="pickValue" data-value="5" hidden><span class="pickIcon"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span><span>AI Agent và chăm sóc đa kênh</span></span>
                                 <i class="fa-solid fa-chevron-down ico" aria-hidden="true"></i>
                             </button>
                             <div id="needMenu" class="pickList" role="listbox" aria-labelledby="needLabel" hidden>
@@ -811,7 +759,7 @@
                                     <span class="pickIcon"><i class="fa-solid fa-mobile-screen-button ico" aria-hidden="true"></i></span><span>Ứng dụng mang thương hiệu riêng</span><span class="checked"><i class="fa-solid fa-check ico" aria-hidden="true"></i></span>
                                 </div>
                                 <div role="option" id="needOption5" aria-selected="false">
-                                    <span class="pickIcon"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span><span>Định hướng AI Agent 2027</span><span class="checked"><i class="fa-solid fa-check ico" aria-hidden="true"></i></span>
+                                    <span class="pickIcon"><i class="fa-regular fa-comments ico" aria-hidden="true"></i></span><span>AI Agent và chăm sóc đa kênh</span><span class="checked"><i class="fa-solid fa-check ico" aria-hidden="true"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -830,7 +778,7 @@
             <div class="wrap">
                 <div class="footerOffice">
                     <div class="footerIdentity">
-                        <a href="#top" class="brand" aria-label="Myspa – về đầu trang"><img src="public/image/logo.webp" width="200" height="54" alt="Myspa" /></a>
+                        <a href="#top" class="brand" aria-label="Myspa – về đầu trang"><img src="public/image/logo.png" width="200" height="54" alt="Myspa" /></a>
                         <h3>Công ty Cổ phần Myspa</h3>
                         <dl class="officeDetails">
                             <div>
@@ -879,7 +827,7 @@
                     </div>
                     <div class="footerGroup">
                         <h4>Giải pháp</h4>
-                        <a href="#doi-ngu-ai">Định hướng AI 2027</a><a href="#quy-trinh">Quy trình phối hợp</a><a href="#san-pham">Phần mềm quản lý</a><a href="#tu-dong-hoa">Tự động hóa</a><a href="https://myspa.vn/thiet-ke-app-thuong-hieu">App thương hiệu</a><a href="https://myspa.vn/thiet-ke-zalo-mini-app-thuong-hieu">Zalo Mini App</a>
+                        <a href="#san-pham">Phần mềm quản lý</a><a href="#quy-trinh">Quy trình vận hành</a><a href="https://myspa.vn/thiet-ke-app-thuong-hieu">App thương hiệu</a><a href="https://myspa.vn/thiet-ke-zalo-mini-app-thuong-hieu">Zalo Mini App</a><a href="#bao-cao">Tính năng AI</a>
                     </div>
                     <div class="footerGroup">
                         <h4>Ngành nghề</h4>
@@ -915,7 +863,7 @@
             </button>
             <div>
                 <section class="dialogPanel" id="contact-panel" hidden>
-                    <div class="cap">TRAO ĐỔI VỀ MYSPA 2027</div>
+                    <div class="cap">TƯ VẤN PHẦN MỀM</div>
                     <h3 id="title-contact-panel">Yêu cầu tư vấn của bạn</h3>
                     <p>
                         Bạn có thể sao chép yêu cầu bên dưới để gửi qua biểu mẫu

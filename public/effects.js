@@ -96,15 +96,19 @@ all("[data-scroll]").forEach((button) => {
     );
 });
 
-// Nội dung tính năng của phần mềm Myspa hiện tại.
+// Màn hình giới thiệu phần mềm: hiện ảnh ứng với ngành và tính năng được chọn.
+let currentIndustry = 0;
 let currentTask = 0;
-const productDetails = all(".productDetail");
+const productImages = all(".productImage");
 const taskTabs = all("[data-task-tab]");
 
-function showProduct(task = currentTask) {
+function showProduct(industry = currentIndustry, task = currentTask) {
+    currentIndustry = Number(industry);
     currentTask = Number(task);
-    productDetails.forEach((detail) => {
-        detail.hidden = Number(detail.dataset.feature) !== currentTask;
+    productImages.forEach((image) => {
+        image.hidden =
+            Number(image.dataset.industry) !== currentIndustry ||
+            Number(image.dataset.feature) !== currentTask;
     });
     taskTabs.forEach((button) => {
         button.setAttribute(
@@ -116,16 +120,16 @@ function showProduct(task = currentTask) {
 
 taskTabs.forEach((button) => {
     button.addEventListener("click", () =>
-        showProduct(button.dataset.taskTab),
+        showProduct(currentIndustry, button.dataset.taskTab),
     );
 });
 all("[data-show-task]").forEach((button) => {
     button.addEventListener("click", () => {
-        showProduct(button.dataset.showTask);
+        showProduct(currentIndustry, button.dataset.showTask);
         scrollToSection("#san-pham");
     });
 });
-$("#viewCare").addEventListener("click", () => showProduct(1));
+$("#viewCare").addEventListener("click", () => showProduct(currentIndustry, 1));
 
 // Hai bộ chọn trong biểu mẫu. Các option, nhãn và biểu tượng đều có trong HTML.
 const chosenModel = $("#chosenModel");
@@ -317,10 +321,117 @@ $("#appConsult").addEventListener("click", () => {
     scrollToSection("#tu-van");
 });
 
-// Nút tư vấn trong phần mở đầu.
-$("#launch").addEventListener("click", () => scrollToSection("#tu-van"));
+// Banner tự chuyển ảnh — không sinh ảnh bằng JS.
+const sceneStage = $("#sceneStage");
+const slides = sceneStage.querySelectorAll(".frame");
+let activeSlide = 0;
+let playing = !reduceMotion.matches;
+let reelVisible = true;
+let slideTimer;
+let swipeOrigin;
+let lastSwipe = -1000;
 
-// Chuyển nội dung góc nhìn dữ liệu giữa bố cục desktop và mobile.
+function stopSlideTimer() {
+    clearTimeout(slideTimer);
+}
+function planNextSlide() {
+    stopSlideTimer();
+    if (reelVisible && playing && !document.hidden) {
+        slideTimer = setTimeout(() => showSlide(activeSlide + 1), 5200);
+    }
+}
+function updateSlideLabel() {
+    const action = playing ? "Tạm dừng chuyển ảnh" : "Tiếp tục chuyển ảnh";
+    sceneStage.setAttribute(
+        "aria-label",
+        slides[activeSlide].dataset.label +
+            ". " +
+            action +
+            ". Dùng phím trái hoặc phải để chuyển ảnh.",
+    );
+}
+function showSlide(index) {
+    activeSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) =>
+        slide.classList.toggle("current", i === activeSlide),
+    );
+    updateSlideLabel();
+    planNextSlide();
+}
+function togglePlay() {
+    playing = !playing;
+    updateSlideLabel();
+    planNextSlide();
+}
+
+$(".heroActions a").addEventListener("click", () => {
+    const slide = slides[activeSlide];
+    showProduct(slide.dataset.industry, slide.dataset.task);
+});
+$("#launch").addEventListener("click", () => {
+    const slide = slides[activeSlide];
+    selectConsult(slide.dataset.industry, slide.dataset.need);
+    scrollToSection("#tu-van");
+});
+sceneStage.addEventListener("click", () => {
+    if (performance.now() - lastSwipe > 450) togglePlay();
+});
+sceneStage.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        togglePlay();
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showSlide(activeSlide + (event.key === "ArrowRight" ? 1 : -1));
+    }
+});
+sceneStage.addEventListener(
+    "touchstart",
+    (event) => {
+        swipeOrigin = event.touches[0];
+        stopSlideTimer();
+    },
+    { passive: true },
+);
+sceneStage.addEventListener(
+    "touchend",
+    (event) => {
+        const point = event.changedTouches[0];
+        if (
+            swipeOrigin &&
+            Math.abs(point.clientX - swipeOrigin.clientX) > 38 &&
+            Math.abs(point.clientX - swipeOrigin.clientX) >
+                Math.abs(point.clientY - swipeOrigin.clientY)
+        ) {
+            lastSwipe = performance.now();
+            showSlide(
+                activeSlide + (point.clientX < swipeOrigin.clientX ? 1 : -1),
+            );
+        }
+        swipeOrigin = null;
+        planNextSlide();
+    },
+    { passive: true },
+);
+sceneStage.addEventListener("touchcancel", () => {
+    swipeOrigin = null;
+    planNextSlide();
+});
+document.addEventListener("visibilitychange", planNextSlide);
+reduceMotion.addEventListener("change", () => {
+    playing = !reduceMotion.matches;
+    updateSlideLabel();
+    planNextSlide();
+});
+if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+        reelVisible = entries[0].isIntersecting;
+        planNextSlide();
+    }).observe($(".showreel"));
+}
+showSlide(0);
+
+// AI Agent: các thẻ mô tả và hình minh họa có sẵn trong HTML.
 const aiChoices = all(".aiSelect");
 const aiPanels = Array.from(aiChoices, (choice) =>
     document.getElementById(choice.getAttribute("aria-controls")),
@@ -353,6 +464,11 @@ function chooseAI(choice, scroll = false) {
 }
 aiChoices.forEach((choice) =>
     choice.addEventListener("click", () => chooseAI(choice, true)),
+);
+all("[data-ai-target]").forEach((link) =>
+    link.addEventListener("click", () =>
+        chooseAI(document.getElementById(link.dataset.aiTarget)),
+    ),
 );
 aiMobile.addEventListener("change", placeAIPanels);
 chooseAI(activeAI);
@@ -478,7 +594,7 @@ modal.addEventListener("click", (event) => {
 all("[data-dialog-task]").forEach((button) => {
     button.addEventListener("click", () => {
         modal.close();
-        showProduct(button.dataset.task);
+        showProduct(button.dataset.industry, button.dataset.task);
         scrollToSection("#san-pham");
     });
 });
@@ -509,7 +625,9 @@ $("#consult").addEventListener("click", () => {
         : chosenModel.querySelector("span").textContent;
     const need = $("#need").value;
     $("#draftKind").textContent = kind.toLowerCase();
-    $("#draftNeed").textContent = need.charAt(0).toLowerCase() + need.slice(1);
+    $("#draftNeed").textContent = need.startsWith("AI Agent")
+        ? need
+        : need.toLowerCase();
     setCopyState("default");
     openDialog("contact-panel");
 });
