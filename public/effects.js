@@ -337,7 +337,7 @@ function stopSlideTimer() {
 function planNextSlide() {
     stopSlideTimer();
     if (reelVisible && playing && !document.hidden) {
-        slideTimer = setTimeout(() => showSlide(activeSlide + 1), 5200);
+        slideTimer = setTimeout(() => showSlide(activeSlide + 1), 5000);
     }
 }
 function updateSlideLabel() {
