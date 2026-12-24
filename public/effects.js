@@ -42,7 +42,9 @@ dropdowns.forEach((trigger) => {
         )
             return;
         const buttons = Array.from(
-            trigger.nextElementSibling.querySelectorAll("button:not(:disabled), a"),
+            trigger.nextElementSibling.querySelectorAll(
+                "button:not(:disabled), a",
+            ),
         );
         const index = buttons.indexOf(event.target);
         if (index < 0 && (key === "Home" || key === "End")) return;
@@ -129,7 +131,6 @@ all("[data-show-task]").forEach((button) => {
         scrollToSection("#san-pham");
     });
 });
-$("#viewCare").addEventListener("click", () => showProduct(currentIndustry, 1));
 
 // Hai bộ chọn trong biểu mẫu. Các option, nhãn và biểu tượng đều có trong HTML.
 const chosenModel = $("#chosenModel");
@@ -167,6 +168,7 @@ function bindPicker(id) {
             chosenModel.hidden = true;
             $("#tu-van").dataset.industry = String(index);
         }
+        if (id === "need" && index !== 5) $("#consultRole").hidden = true;
         close();
     }
 
@@ -324,6 +326,10 @@ $("#appConsult").addEventListener("click", () => {
 // Banner tự chuyển ảnh — không sinh ảnh bằng JS.
 const sceneStage = $("#sceneStage");
 const slides = sceneStage.querySelectorAll(".frame");
+const heroBadge = $(".ai27-heroWorkforce");
+const heroBadgeIcon = heroBadge.querySelector(".ico");
+const heroBadgeTitle = heroBadge.querySelector("strong");
+const heroBadgeDetail = heroBadge.querySelector("small");
 let activeSlide = 0;
 let playing = !reduceMotion.matches;
 let reelVisible = true;
@@ -341,13 +347,10 @@ function planNextSlide() {
     }
 }
 function updateSlideLabel() {
-    const action = playing ? "Tạm dừng chuyển ảnh" : "Tiếp tục chuyển ảnh";
     sceneStage.setAttribute(
         "aria-label",
         slides[activeSlide].dataset.label +
-            ". " +
-            action +
-            ". Dùng phím trái hoặc phải để chuyển ảnh.",
+            ". Nhấn để xem ảnh tiếp theo. Dùng phím trái hoặc phải để chuyển ảnh.",
     );
 }
 function showSlide(index) {
@@ -355,31 +358,26 @@ function showSlide(index) {
     slides.forEach((slide, i) =>
         slide.classList.toggle("current", i === activeSlide),
     );
+    const activeFrame = slides[activeSlide];
+    heroBadgeIcon.className = `fa-solid ${activeFrame.dataset.badgeIcon} ico`;
+    heroBadgeTitle.textContent = activeFrame.dataset.badgeTitle;
+    heroBadgeDetail.textContent = activeFrame.dataset.badgeDetail;
     updateSlideLabel();
     planNextSlide();
 }
-function togglePlay() {
-    playing = !playing;
-    updateSlideLabel();
-    planNextSlide();
-}
-
-$(".heroActions a").addEventListener("click", () => {
-    const slide = slides[activeSlide];
-    showProduct(slide.dataset.industry, slide.dataset.task);
-});
 $("#launch").addEventListener("click", () => {
     const slide = slides[activeSlide];
-    selectConsult(slide.dataset.industry, slide.dataset.need);
+    selectConsult(slide.dataset.industry, 5);
+    $("#consultRole").hidden = true;
     scrollToSection("#tu-van");
 });
 sceneStage.addEventListener("click", () => {
-    if (performance.now() - lastSwipe > 450) togglePlay();
+    if (performance.now() - lastSwipe > 450) showSlide(activeSlide + 1);
 });
 sceneStage.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        togglePlay();
+        showSlide(activeSlide + 1);
     } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         showSlide(activeSlide + (event.key === "ArrowRight" ? 1 : -1));
@@ -431,49 +429,61 @@ if ("IntersectionObserver" in window) {
 }
 showSlide(0);
 
-// AI Agent: các thẻ mô tả và hình minh họa có sẵn trong HTML.
-const aiChoices = all(".aiSelect");
-const aiPanels = Array.from(aiChoices, (choice) =>
-    document.getElementById(choice.getAttribute("aria-controls")),
-);
-const aiHome = $("#aiHome");
-const aiMobile = matchMedia("(max-width:760px)");
-let activeAI = $('.aiSelect[aria-pressed="true"]');
-
-function placeAIPanels() {
-    aiChoices.forEach((choice, index) => {
-        const panel = aiPanels[index];
-        const parent = aiMobile.matches ? choice.closest(".aiChoice") : aiHome;
-        if (panel.parentElement !== parent) parent.append(panel);
+// Chọn hồ sơ nhân sự số; không gửi hoặc thay đổi dữ liệu thực.
+const aiChoices = Array.from(all("[data-ai-role]"));
+const aiPanels = all(".ai27-rolePanel");
+function chooseAI(choice) {
+    $(".ai27-roleDetails").hidden = false;
+    aiChoices.forEach((button) =>
+        button.setAttribute("aria-pressed", String(button === choice)),
+    );
+    aiPanels.forEach((panel) => {
+        panel.hidden = panel.id !== choice.getAttribute("aria-controls");
     });
-    aiHome.hidden = aiMobile.matches;
-}
-function chooseAI(choice, scroll = false) {
-    activeAI = choice;
-    aiChoices.forEach((button, index) => {
-        const selected = button === activeAI;
-        button.setAttribute("aria-pressed", String(selected));
-        aiPanels[index].hidden = !selected;
-    });
-    placeAIPanels();
-    if (scroll && aiMobile.matches)
-        choice.scrollIntoView({
-            block: "start",
-            behavior: reduceMotion.matches ? "auto" : "smooth",
-        });
+    all("[data-ai-connection]").forEach((line) =>
+        line.classList.toggle(
+            "is-active",
+            line.dataset.aiConnection === choice.id,
+        ),
+    );
 }
 aiChoices.forEach((choice) =>
-    choice.addEventListener("click", () => chooseAI(choice, true)),
+    choice.addEventListener("click", () => chooseAI(choice)),
 );
+const initialAI =
+    aiChoices.find((choice) => choice.getAttribute("aria-pressed") === "true") ??
+    aiChoices[0];
+if (initialAI) chooseAI(initialAI);
 all("[data-ai-target]").forEach((link) =>
     link.addEventListener("click", () =>
         chooseAI(document.getElementById(link.dataset.aiTarget)),
     ),
 );
-aiMobile.addEventListener("change", placeAIPanels);
-chooseAI(activeAI);
 
-// Dải ảnh khách hàng, tạm dừng khi nhấn hoặc dùng bàn phím.
+function bindChoiceKeyboard(buttons, choose) {
+    buttons.forEach((button, index) =>
+        button.addEventListener("keydown", (event) => {
+            const offsets = {
+                ArrowRight: 1,
+                ArrowDown: 1,
+                ArrowLeft: -1,
+                ArrowUp: -1,
+            };
+            if (!(event.key in offsets)) return;
+            event.preventDefault();
+            const next =
+                buttons[
+                    (index + offsets[event.key] + buttons.length) %
+                        buttons.length
+                ];
+            choose(next);
+            next.focus();
+        }),
+    );
+}
+bindChoiceKeyboard(aiChoices, chooseAI);
+
+// Dải ảnh hoạt động có thể tạm dừng bằng chuột hoặc bàn phím.
 const photoTrack = $(".filmTrack");
 const film = $(".salonFilm");
 function setFilmPaused(paused) {
@@ -482,8 +492,8 @@ function setFilmPaused(paused) {
     film.setAttribute(
         "aria-label",
         paused
-            ? "Dải ảnh khách hàng. Nhấn để tiếp tục chuyển ảnh."
-            : "Dải ảnh khách hàng. Nhấn để tạm dừng dải ảnh.",
+            ? "Dải ảnh ngành làm đẹp. Nhấn để tiếp tục chuyển ảnh."
+            : "Dải ảnh ngành làm đẹp. Nhấn để tạm dừng dải ảnh.",
     );
 }
 setFilmPaused(reduceMotion.matches);
@@ -499,6 +509,27 @@ film.addEventListener("keydown", (event) => {
         setFilmPaused(!photoTrack.classList.contains("paused"));
     }
 });
+
+const consultRole = $("#consultRole");
+all("[data-consult-role]").forEach((button) =>
+    button.addEventListener("click", () => {
+        needPicker.choose(5);
+        consultRole.querySelector("span").textContent =
+            button.dataset.consultRole;
+        consultRole.hidden = false;
+        scrollToSection("#tu-van");
+    }),
+);
+consultRole.querySelector("button").addEventListener("click", () => {
+    consultRole.hidden = true;
+});
+all("[data-ai-consult]").forEach((button) =>
+    button.addEventListener("click", () => {
+        needPicker.choose(5);
+        consultRole.hidden = true;
+        scrollToSection("#tu-van");
+    }),
+);
 
 // Carousel câu chuyện: chỉ sắp xếp và hiện/ẩn các article đã viết sẵn.
 const customerCards = $(".customerCards");
@@ -553,6 +584,62 @@ customerCards.addEventListener(
     { passive: true },
 );
 showCards();
+
+// Keep the FAQ answer and its Myspa illustration in sync.
+const faqItems = Array.from(all("#cau-hoi .faqList > details"));
+const faqImages = Array.from(all("#cau-hoi [data-faq-image]"));
+faqItems.forEach((item, index) => {
+    item.querySelector("summary").addEventListener("click", (event) => {
+        event.preventDefault();
+        faqItems.forEach((entry, entryIndex) => {
+            entry.open = entryIndex === index;
+        });
+        faqImages.forEach((image, imageIndex) => {
+            image.hidden = imageIndex !== index;
+        });
+    });
+});
+
+// Mở và thu gọn danh mục mô hình bằng chuyển động ngắn, giữ nguyên ngữ nghĩa details.
+const modelDirectory = $(".ai27-directory");
+if (modelDirectory) {
+    const directorySummary = modelDirectory.querySelector("summary");
+    let directoryAnimation;
+    let directoryExpanded = modelDirectory.open;
+
+    directorySummary.addEventListener("click", (event) => {
+        event.preventDefault();
+        const nextOpen = !directoryExpanded;
+        directoryExpanded = nextOpen;
+        const startHeight = modelDirectory.getBoundingClientRect().height;
+        directoryAnimation?.cancel();
+        modelDirectory.style.height = "";
+
+        if (reduceMotion.matches || !modelDirectory.animate) {
+            modelDirectory.open = nextOpen;
+            modelDirectory.style.overflow = "";
+            directoryAnimation = undefined;
+            return;
+        }
+
+        if (nextOpen) modelDirectory.open = true;
+        const endHeight = nextOpen
+            ? modelDirectory.getBoundingClientRect().height
+            : directorySummary.getBoundingClientRect().height;
+        modelDirectory.style.height = `${startHeight}px`;
+        modelDirectory.style.overflow = "hidden";
+        directoryAnimation = modelDirectory.animate(
+            { height: [`${startHeight}px`, `${endHeight}px`] },
+            { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        );
+        directoryAnimation.onfinish = () => {
+            modelDirectory.open = nextOpen;
+            modelDirectory.style.height = "";
+            modelDirectory.style.overflow = "";
+            directoryAnimation = undefined;
+        };
+    });
+}
 
 // Danh mục ngành nghề. Mỗi ngành có hộp thoại HTML riêng.
 all(".groupToggle").forEach((button) => {
@@ -628,6 +715,13 @@ $("#consult").addEventListener("click", () => {
     $("#draftNeed").textContent = need.startsWith("AI Agent")
         ? need
         : need.toLowerCase();
+    const role = $("#draftRole");
+    role.hidden = consultRole.hidden || $("#need").selectedIndex !== 5;
+    role.textContent = role.hidden
+        ? ""
+        : "Vai trò AI tôi muốn tìm hiểu: " +
+          consultRole.querySelector("span").textContent +
+          ". ";
     setCopyState("default");
     openDialog("contact-panel");
 });
