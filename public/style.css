@@ -327,7 +327,6 @@ label {
     font-size: 0.92rem;
 }
 @media (max-width: 1220px) {
-
     .section {
         padding-block: 64px;
     }
@@ -564,7 +563,6 @@ footer {
     .menu {
         width: 100%;
     }
-
 }
 @media (max-width: 760px) {
     h1 {
@@ -702,7 +700,6 @@ h2 {
     padding: 86px 0 100px;
 }
 @media (max-width: 1220px) {
-
     .mobileShow {
         padding: 65px 0;
     }
@@ -1795,7 +1792,6 @@ dialog {
     #productTabs button small {
         margin-left: 0;
     }
-
 }
 @media (max-width: 760px) {
     .opening {
@@ -3682,9 +3678,12 @@ dialog {
 }
 .footerHotline strong {
     color: #4e4693;
-    font-size: 1.13rem;
-    font-weight: 720;
-    line-height: 1.45;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.footerHotline a[href^="tel:"] {
     white-space: nowrap;
 }
 .footerBottom {
@@ -3825,7 +3824,7 @@ dialog {
         grid-column: 1/-1;
     }
     .footerHotline strong {
-        font-size: 1.08rem;
+        font-size: 0.96rem;
     }
     .footerBottom {
         flex-wrap: wrap;
@@ -3851,7 +3850,7 @@ dialog {
         font-size: 0.87rem;
     }
     .footerHotline strong {
-        font-size: 1rem;
+        font-size: 0.92rem;
     }
 }
 
